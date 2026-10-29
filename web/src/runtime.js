@@ -14,8 +14,30 @@ export function initPage(root,{preview}){
  on(root.querySelector('#mobile_btn'),'click',()=>{document.documentElement.classList.add('menu-opened');root.querySelector('.main-menu-wrapper')?.classList.add('opened');root.querySelector('.sidebar-overlay')?.classList.add('opened');});
  on(root.querySelector('#menu_close'),'click',closeMenu);on(root.querySelector('.sidebar-overlay'),'click',closeMenu);
  all('.has-submenu > a').forEach(a=>on(a,'click',e=>{if(window.innerWidth<992){e.preventDefault();const menu=a.nextElementSibling;menu.style.display=menu.style.display==='block'?'none':'block';a.setAttribute('aria-expanded',String(menu.style.display==='block'));}}));
+ const topInfo=root.querySelector('.hero-section-one > .header-top > div');
+ const navbar=root.querySelector('.s2-header .navbar');
+ if(topInfo&&navbar){const align=()=>{const rect=navbar.getBoundingClientRect();topInfo.style.width=rect.width+'px';topInfo.style.maxWidth='none';topInfo.style.marginLeft=rect.left+'px';topInfo.style.marginRight='0';topInfo.style.padding='0';};const observer=new ResizeObserver(align);observer.observe(navbar);on(window,'resize',align);align();cleanups.push(()=>observer.disconnect());}
  const slides=all('.cameo-hero-slider > .tab-content > .tab-pane');
- if(slides.length>1 && !matchMedia('(prefers-reduced-motion: reduce)').matches){let active=0;const timer=setInterval(()=>{slides[active].classList.remove('active','show');active=(active+1)%slides.length;slides[active].classList.add('active','show');},6000);cleanups.push(()=>clearInterval(timer));}
+ const fill=root.querySelector('.cameo-hero-progress > span');
+ if(slides.length>1 && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let active=Math.max(0,slides.findIndex(s=>s.classList.contains('active'))),elapsed=0,previous=null,frame;
+  const tick=time=>{if(previous!==null)elapsed+=time-previous;previous=time;
+   if(elapsed>6000 && (!fill||fill.style.transform==='scaleX(1)')){slides[active].classList.remove('active','show');active=(active+1)%slides.length;slides[active].classList.add('active','show');elapsed=0;}
+   if(fill)fill.style.transform='scaleX('+Math.min(elapsed/6000,1)+')';frame=requestAnimationFrame(tick);
+  };
+  on(document,'visibilitychange',()=>{previous=null;});frame=requestAnimationFrame(tick);cleanups.push(()=>cancelAnimationFrame(frame));
+ }
+ // Older saved pages lost details/summary tags during sanitization. Restore
+ // the surviving question text and answer paragraphs without replacing edits.
+ all('.signage-faq .col-lg-7').forEach(column=>{
+  if(column.querySelector('details'))return;
+  Array.from(column.childNodes).forEach(node=>{
+   if(node.nodeType!==3||!node.textContent.trim())return;
+   let answer=node.nextSibling;while(answer?.nodeType===3&&!answer.textContent.trim())answer=answer.nextSibling;if(answer?.tagName!=='P')return;
+   const details=document.createElement('details'),summary=document.createElement('summary');
+   details.className='signage-faq-item';summary.textContent=node.textContent.trim();node.replaceWith(details);details.append(summary,answer);
+  });
+ });
  all('.ca-client-track').forEach(track=>{if(!track.firstElementChild)return;const clone=track.firstElementChild.cloneNode(true);clone.setAttribute('aria-hidden','true');clone.querySelectorAll('[tabindex]').forEach(el=>el.removeAttribute('tabindex'));track.append(clone);cleanups.push(()=>clone.remove());});
  all('.s2-portfolio').forEach(section=>section.querySelectorAll('[data-filter]').forEach(button=>on(button,'click',()=>{section.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));section.querySelectorAll('[data-category]').forEach(card=>card.hidden=button.dataset.filter!=='All'&&button.dataset.filter!==card.dataset.category);})));
  const template=root.querySelector('#project-cards'),results=root.querySelector('#project-results'),more=root.querySelector('#load-projects');let lightbox;
@@ -32,7 +54,7 @@ export function initPage(root,{preview}){
    if(root.querySelector('.swiper')){await script('/assets/plugins/swiper/swiper-bundle.min.js');if(signal.aborted)return;all('.swiper').forEach(el=>{const instance=new window.Swiper(el,{slidesPerView:1,spaceBetween:24,loop:el.querySelectorAll('.swiper-slide').length>3,autoplay:matchMedia('(prefers-reduced-motion: reduce)').matches?false:{delay:5000},breakpoints:{768:{slidesPerView:2},1200:{slidesPerView:3}},navigation:{nextEl:el.parentElement.querySelector('.swiper-button-next'),prevEl:el.parentElement.querySelector('.swiper-button-prev')},pagination:{el:el.querySelector('.swiper-pagination'),clickable:true}});cleanups.push(()=>instance.destroy());});}
    if(root.querySelector('.image-popup,.video-popup')){await script('/assets/plugins/lightbox/glightbox.min.js');if(signal.aborted)return;lightbox=window.GLightbox({selector:'.image-popup,.video-popup'});cleanups.push(()=>lightbox.destroy());}
    const mapEl=root.querySelector('#cameo-uae-map');
-   if(mapEl){await script('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js');if(signal.aborted)return;const L=window.L,map=L.map(mapEl,{scrollWheelZoom:false}).setView([24.65,54.8],7);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors'}).addTo(map);const places={dubai:[25.2048,55.2708],abudhabi:[24.4539,54.3773],sharjah:[25.3463,55.4209]};Object.entries(places).forEach(([name,point])=>L.marker(point).addTo(map).bindTooltip(name==='abudhabi'?'Abu Dhabi':name));all('[data-location]').forEach(b=>on(b,'click',()=>{map.flyTo(places[b.dataset.location],10);all('[data-location]').forEach(x=>x.classList.toggle('is-selected',x===b));}));cleanups.push(()=>map.remove());}
+   if(mapEl){await script('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js');if(signal.aborted)return;const L=window.L,map=L.map(mapEl,{scrollWheelZoom:false}).setView([24.65,54.8],7);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors'}).addTo(map);const places={dubai:[25.2048,55.2708],abudhabi:[24.4539,54.3773],sharjah:[25.3463,55.4209]};Object.entries(places).forEach(([name,point])=>L.marker(point,{icon:L.divIcon({className:'cameo-live-pin-wrap',html:'<span class="cameo-live-pin"></span>',iconSize:[40,40],iconAnchor:[20,34]})}).addTo(map).bindTooltip(name==='abudhabi'?'Abu Dhabi':name==='dubai'?'Dubai':'Sharjah',{permanent:true,direction:'right',offset:[12,-16],className:'cameo-map-tooltip'}));all('[data-location]').forEach(b=>on(b,'click',()=>{map.flyTo(places[b.dataset.location],10);all('[data-location]').forEach(x=>x.classList.toggle('is-selected',x===b));}));cleanups.push(()=>map.remove());}
   }catch(error){console.warn(error.message);}
  })();
  return()=>{abort.abort();cleanups.forEach(fn=>fn());closeMenu();all('.offcanvas').forEach(el=>window.bootstrap?.Offcanvas?.getInstance(el)?.dispose());document.querySelectorAll('.offcanvas-backdrop').forEach(el=>el.remove());};

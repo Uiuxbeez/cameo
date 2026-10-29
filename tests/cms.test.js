@@ -55,3 +55,8 @@ test('service pages start as drafts and service grids cannot publish broken draf
   assert.equal((await call('/admin/pages/services/publish',{method:'POST',body:JSON.stringify({version:saved.version})})).status,200);
  }finally{await call('/auth/logout',{method:'POST'});cookie=null;}
 });
+
+test('FAQ accordion survives CMS sanitization with native toggle semantics',()=>{
+ const html=cleanHtml('<details class="signage-faq-item"><summary>Question?</summary><p>Answer</p></details>');
+ assert.match(html,/<details class="signage-faq-item">/);assert.match(html,/<summary>Question\?<\/summary>/);assert.doesNotMatch(html,/<details[^>]* open/);
+});
