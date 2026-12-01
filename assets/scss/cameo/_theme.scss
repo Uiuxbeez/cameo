@@ -18,11 +18,11 @@
 html:where(.cameo-home)[data-cameo-theme="dark"] .testimonial-section-seven .testimonial-item{ background: #202024; border-color: #39393f; }
 html:where(.cameo-home)[data-cameo-theme="dark"] .testimonial-section-seven .text-dark{ color: #f5f5f5 !important; }
 :where(html.cameo-home) .offer-section-one{
-  background: linear-gradient(90deg, rgba(0,0,0,.82), rgba(0,0,0,.55)), url('../img/cameo/hero-bayside.jpg') center / cover;
+  background: linear-gradient(90deg, rgba(0,0,0,.82), rgba(0,0,0,.55)), url('../img/cameo/client-projects/al-madina-angled-night.jpeg') center / cover;
 }
 :where(html.cameo-skin2) .cameo-footer {
   background: linear-gradient(rgba(0, 0, 0, .76), rgba(0, 0, 0, .82)),
-    url('../img/cameo/hero-bayside.jpg') center / cover no-repeat;
+    url('../img/cameo/client-projects/family-dine-signboard.jpeg') center / cover no-repeat;
 }
 :where(html.cameo-home) .offer-section-one .service-item-six{
   background: linear-gradient(135deg, #242424, #151515);

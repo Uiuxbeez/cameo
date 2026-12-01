@@ -1,5 +1,18 @@
 // Cameo homepage styles. Edit this partial and compile main.scss.
 html.cameo-home.cameo-skin2 .cameo-hero-slider {
+    // Use the current photos when a saved hero still references a legacy image.
+    > .tab-content {
+        > #home > img[src$="/hero-dubai-first.png"] {
+            content: url("../img/cameo/client-projects/al-madina-corner.jpeg");
+        }
+        > #profile > img[src$="/hero-dubai-marina.png"] {
+            content: url("../img/cameo/client-projects/al-madina-front-night.jpeg");
+        }
+        > #contact > img[src$="/hero-bayside.jpg"] {
+            content: url("../img/cameo/client-projects/al-madina-angled-night.jpeg");
+        }
+    }
+
     .banner-section-one {
         display: flex;
         align-items: center;

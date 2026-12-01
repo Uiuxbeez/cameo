@@ -20703,11 +20703,11 @@ html:where(.cameo-home)[data-cameo-theme=dark] .testimonial-section-seven .text-
 }
 
 :where(html.cameo-home) .offer-section-one {
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.55)), url("../img/cameo/hero-bayside.jpg") center/cover;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.55)), url("../img/cameo/client-projects/al-madina-angled-night.jpeg") center/cover;
 }
 
 :where(html.cameo-skin2) .cameo-footer {
-  background: linear-gradient(rgba(0, 0, 0, 0.76), rgba(0, 0, 0, 0.82)), url("../img/cameo/hero-bayside.jpg") center/cover no-repeat;
+  background: linear-gradient(rgba(0, 0, 0, 0.76), rgba(0, 0, 0, 0.82)), url("../img/cameo/client-projects/family-dine-signboard.jpeg") center/cover no-repeat;
 }
 
 :where(html.cameo-home) .offer-section-one .service-item-six {
@@ -22384,6 +22384,15 @@ html:where(.cameo-home)[data-cameo-theme=dark] body p:not(.counter-value):not(.s
   outline-offset: -4px;
 }
 
+html.cameo-home.cameo-skin2 .cameo-hero-slider > .tab-content > #home > img[src$="/hero-dubai-first.png"] {
+  content: url("../img/cameo/client-projects/al-madina-corner.jpeg");
+}
+html.cameo-home.cameo-skin2 .cameo-hero-slider > .tab-content > #profile > img[src$="/hero-dubai-marina.png"] {
+  content: url("../img/cameo/client-projects/al-madina-front-night.jpeg");
+}
+html.cameo-home.cameo-skin2 .cameo-hero-slider > .tab-content > #contact > img[src$="/hero-bayside.jpg"] {
+  content: url("../img/cameo/client-projects/al-madina-angled-night.jpeg");
+}
 html.cameo-home.cameo-skin2 .cameo-hero-slider .banner-section-one {
   display: flex;
   align-items: center;
