@@ -19,3 +19,7 @@ export const enquiries = cms.table('enquiries', {
   id: uuid('id').primaryKey().defaultRandom(), name:text('name').notNull(), email:text('email').notNull(), company:text('company').notNull(), phone:text('phone').notNull(), subject:text('subject').notNull(), message:text('message').notNull(),
   status:text('status').notNull().default('new'), createdAt:timestamp('created_at',{withTimezone:true}).notNull().defaultNow(),
 });
+// Shared request counters for login/enquiry rate limits (keys are hashed client IPs).
+export const rateLimits = cms.table('rate_limits', {
+  key: text('key').primaryKey(), hits: integer('hits').notNull(), resetAt: timestamp('reset_at',{withTimezone:true}).notNull(),
+});

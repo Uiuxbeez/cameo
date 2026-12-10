@@ -1,0 +1,22 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "cameo-api",
+  "main": "index.js",
+  "compatibility_date": "2025-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Not publicly reachable: the Pages project calls it through a service binding named API.
+  // Set to true (and use API_ORIGIN on Pages) only if you need a public workers.dev URL.
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "vars": {
+    // Exact site origin(s), comma-separated. Writes from any other Origin are rejected.
+    "FRONTEND_ORIGIN": "https://cameo-edc.pages.dev"
+  }
+  // Secret (not in this file): npx wrangler secret put DATABASE_URL -c worker/wrangler.jsonc
+  //
+  // Recommended for speed: Hyperdrive keeps pooled connections to Neon so each request
+  // skips the TLS + login handshake. Create it, then uncomment and paste the id:
+  //   npx wrangler hyperdrive create cameo-db --connection-string="<Neon DIRECT (non -pooler) URL>"
+  // ,"hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<id from the command above>" }]
+}

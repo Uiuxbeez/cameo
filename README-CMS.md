@@ -25,22 +25,43 @@ The supplied database has already been migrated and seeded. The credential is on
 - Header and footer are editable for each page. They are **not synchronized across pages**.
 - Preview shows the current unsaved draft, including mobile mode. Preview links and enquiry submission do not navigate/send.
 - Save Draft persists without changing the live page. Publish saves first and then makes that version public. Concurrent edits are rejected with a reload message instead of silently overwriting someone else's work.
-- Uploads support PNG, JPEG, WebP, GIF, and AVIF up to 8 MB. Uploaded image bytes are stored in PostgreSQL so Railway restarts do not lose them. This is suitable for a small CMS; use object storage for a large media library/video uploads. Existing videos remain in the static assets.
+- Uploads support PNG, JPEG, WebP, GIF, and AVIF up to 8 MB. Uploaded image bytes are stored in PostgreSQL. This is suitable for a small CMS; use object storage for a large media library/video uploads. Existing videos remain in the static assets.
 - Enquiries are saved in PostgreSQL and shown in the admin inbox. They do not send email notifications. Existing telephone, email, and WhatsApp links still work.
 
-## Railway API
+## API on Cloudflare Workers
 
-Deploy this repository as a Node service with the repository root as the service root. `railway.json` sets `npm start` and `/api/health`. Use Node 22 or newer. No frontend build is needed on Railway.
+The API (`server/app.js`, built on [Hono](https://hono.dev)) runs as the Worker **`cameo-api`** (`worker/index.js`, `worker/wrangler.jsonc`). The Pages site reaches it through a **service binding**, so the API has no public URL, login cookies stay same-origin, and there is no extra network hop. Locally, `npm run dev` still runs the same app on Node.
 
-Set these **Railway server variables**:
+### First deployment
 
-| Variable | Value |
-| --- | --- |
-| `DATABASE_URL` | Your Neon pooled connection string |
-| `NODE_ENV` | `production` |
-| `FRONTEND_ORIGIN` | Exact Cloudflare frontend origin, e.g. `https://cameo.pages.dev`; comma-separated explicit origins if needed |
+Run from the repository root, in this order:
 
-Railway supplies `PORT`. The database is already initialized; **do not reset it**. For a new empty database, run once from a trusted terminal with its environment set:
+```powershell
+npx wrangler login
+npm run db:migrate                                              # adds cameo_cms.rate_limits (additive, safe on the live DB)
+npx wrangler secret put DATABASE_URL -c worker/wrangler.jsonc   # paste the Neon connection string
+npm run deploy:api
+```
+
+`FRONTEND_ORIGIN` is set in `worker/wrangler.jsonc` (`https://cameo-edc.pages.dev`). Change it to your custom domain when you connect one; comma-separate several origins. Writes from any other Origin are rejected.
+
+Then, in **Cloudflare Pages → cameo project → Settings → Bindings**, add a **Service binding** named `API` pointing to the Worker `cameo-api` (for Production, and for Preview if you use it). Redeploy Pages. You can then delete the `API_ORIGIN` Pages variable and the Railway service.
+
+Until the binding exists, Pages keeps using `API_ORIGIN`, so Railway keeps serving during the switch-over.
+
+### Plan and performance
+
+- **Workers Paid plan ($5/month) is required.** Each login verifies an scrypt password hash, which takes about 40–50 ms of CPU. The Free plan allows 10 ms per request, so logins would fail there. Saving large pages (HTML sanitization) also needs more than 10 ms.
+- **Hyperdrive is strongly recommended.** Without it, every request opens a new TLS connection to Neon (us-east-2). Setup is in the comments at the end of `worker/wrangler.jsonc`.
+- Login and enquiry rate limits are stored in PostgreSQL (`cameo_cms.rate_limits`), so every Worker instance shares the same counts.
+
+### Local Worker testing
+
+Copy `worker/.dev.vars.example` to `worker/.dev.vars` (git-ignored), then run `npm run dev:worker`. This runs the real Workers runtime on your machine. Logs for the deployed API: `npx wrangler tail cameo-api`, or Workers → cameo-api → Logs in the dashboard.
+
+### New empty database
+
+The live database is already initialized; **do not reset it**. For a new empty database, run once from a trusted terminal with its environment set:
 
 ```powershell
 npm run db:migrate
@@ -50,11 +71,11 @@ npm run admin:create
 
 `admin:create` needs `ADMIN_EMAIL` and `ADMIN_PASSWORD` (14+ characters). It does not overwrite an existing user. `db:seed` inserts missing pages and preserves existing edits. Migrations use the direct endpoint derived from the pooled URL, or `DIRECT_DATABASE_URL` if set. Tables are isolated in `cameo_cms`; migration tracking is in `cameo_cms_migrations`.
 
-For later schema changes, edit `server/schema.js`, run `npm run db:generate`, review the SQL, test against a development database/Neon branch, then run `npm run db:migrate`. The initial migration was tested with an isolated local PostgreSQL engine before application to the empty supplied database. No Neon management credential was supplied, so no Neon branch was created.
+For later schema changes, edit `server/schema.js`, run `npm run db:generate`, review the SQL, test against a development database/Neon branch, then run `npm run db:migrate` **before** `npm run deploy:api`.
 
 ## Cloudflare Pages frontend
 
-Use a **Git-connected Pages project** so Cloudflare builds both the frontend and the root `functions/` proxy:
+Use a **Git-connected Pages project** so Cloudflare builds both the frontend and the root `functions/`:
 
 | Setting | Value |
 | --- | --- |
@@ -62,20 +83,20 @@ Use a **Git-connected Pages project** so Cloudflare builds both the frontend and
 | Build command | `npm run build` |
 | Build output directory | `dist` |
 | Node version | 22 or newer |
-| Pages runtime variable `API_ORIGIN` | Railway HTTPS URL, e.g. `https://your-api.up.railway.app` (no `/api` suffix) |
+| Service binding `API` | Worker `cameo-api` (preferred) |
+| Variable `API_ORIGIN` | Only if not using the binding: an HTTPS URL of a public API (no `/api` suffix) |
 
-`functions/api/[[path]].js` forwards `/api/*` to Railway. This keeps login cookies same-origin, HttpOnly, Secure in production, and independent of third-party cookie settings. The API checks request origins for writes. Set the real Pages/custom domain in Railway's `FRONTEND_ORIGIN`; arbitrary preview domains are not automatically trusted.
+`functions/api/[[path]].js` forwards `/api/*` to the Worker and `functions/_middleware.js` renders page content and SEO tags from it (`shared/api-client.js`). Do not upload only `dist` through the dashboard: that omits `functions/`. For CLI deployments, use `wrangler pages deploy dist` from the repository root.
 
-Do not upload only `dist` through the dashboard: that omits the API proxy. For CLI deployments, use `wrangler pages deploy dist` from the repository root so it includes `functions/`.
-
-After configuring both services, check `/api/health`, sign in, save and publish a draft, upload an image, and submit a contact enquiry. Hosting deployment, custom domains, and external chat/maps are not automatically verified by a local build.
+After deploying, check `/api/health`, sign in, save and publish a draft, upload an image, and submit a contact enquiry.
 
 ## Source and verification
 
 - `web/src/Page.jsx`: React section renderer.
 - `web/src/admin/`: builder interface; `fields.js`: content bindings and repeating items.
 - `web/src/runtime.js`: React lifecycle integration for navigation, theme, carousels, filtering, map and forms.
-- `server/`: authenticated Express API, Drizzle schema, migrations, sanitization and seeding.
+- `server/`: authenticated Hono API (runs on Workers and Node), Drizzle schema, migrations, sanitization and seeding.
+- `worker/`: Cloudflare Worker entry and Wrangler config for the API.
 - `content/pages.json`: reproducible initial import; not shipped as a public draft fallback.
 - `assets/scss/`: original editable Sass. Additional React responsive fixes are in `web/src/public-overrides.css`.
 
@@ -89,7 +110,7 @@ The browser verification requires installed Chrome and the current administrator
 
 `npm run import:html` regenerates the initial seed from root HTML. It does not overwrite database content; `db:seed` is intentionally idempotent. Cloudflare Pages now serves published page content and metadata in the initial HTML through `functions/_middleware.js`, then React takes over the interactive interface. Local Vite development still uses client rendering.
 
-Reference: [Railway config](https://docs.railway.com/config-as-code/reference), [Cloudflare Pages Functions](https://developers.cloudflare.com/pages/functions/), [Neon Drizzle guide](https://neon.com/docs/guides/drizzle).
+Reference: [Workers + PostgreSQL](https://developers.cloudflare.com/workers/databases/connecting-to-databases/), [Hyperdrive](https://developers.cloudflare.com/hyperdrive/), [Pages service bindings](https://developers.cloudflare.com/pages/functions/bindings/#service-bindings), [Cloudflare Pages Functions](https://developers.cloudflare.com/pages/functions/), [Neon Drizzle guide](https://neon.com/docs/guides/drizzle).
 
 
 ## Service cards and detail pages
@@ -100,7 +121,7 @@ Create detail page generates an unpublished service page with a banner, overview
 
 ## SEO deployment update
 
-Deploy the API changes on Railway **before** the frontend changes on Cloudflare. Existing JSON page records are backward-compatible; no database migration or reseeding is needed.
+Deploy API changes (`npm run deploy:api`) **before** the frontend changes on Cloudflare Pages. Existing JSON page records are backward-compatible; no database migration or reseeding is needed.
 
 Add a Cloudflare Pages production variable:
 
@@ -108,7 +129,7 @@ Add a Cloudflare Pages production variable:
 SITE_URL=https://cameo-edc.pages.dev
 ```
 
-Use your final canonical custom domain here once connected. Keep `API_ORIGIN` set to the Railway API URL. Configure the equivalent `SITE_URL` for preview deployments to make alternate preview hosts noindex. Cloudflare's middleware returns HTML for all visitors, not only crawlers.
+Use your final canonical custom domain here once connected. Configure the equivalent `SITE_URL` for preview deployments to make alternate preview hosts noindex. Cloudflare's middleware returns HTML for all visitors, not only crawlers.
 
 Page settings now include SEO title, description, canonical override, index/follow controls, Open Graph and Twitter card fields, social-image upload and alt text, generated Service/WebPage and breadcrumb JSON-LD, plus validated additional JSON-LD. Custom schema must describe actual visible content. Invalid JSON is rejected by the API. Title lengths and heading/alt checks are guidance, not ranking scores.
 

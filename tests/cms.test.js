@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {PGlite} from '@electric-sql/pglite';
 import {drizzle} from 'drizzle-orm/pglite';
 import {migrate} from 'drizzle-orm/pglite/migrator';
+import {serve} from '@hono/node-server';
 import {createApp} from '../server/app.js';
 import {users,pages} from '../server/schema.js';
 import {hashPassword} from '../server/auth.js';
@@ -15,7 +16,7 @@ before(async()=>{
  pg=new PGlite();db=drizzle(pg);await migrate(db,{migrationsFolder:'server/migrations',migrationsSchema:'cameo_cms_migrations'});
  await db.insert(users).values({email:'test@example.com',password:await hashPassword('Test-password-123456')});
  for(const page of JSON.parse(await readFile('content/pages.json','utf8'))){const content=cleanPage(page);await db.insert(pages).values({slug:page.slug,draft:content,published:content,publishedVersion:1});}
- server=createApp(db).listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));url=`http://127.0.0.1:${server.address().port}/api`;
+ server=serve({fetch:createApp(db).fetch,port:0,hostname:'127.0.0.1'});await new Promise(r=>server.once('listening',r));url=`http://127.0.0.1:${server.address().port}/api`;
 });
 after(async()=>{if(server)await new Promise(r=>server.close(r));if(pg)await pg.close();});
 test('anonymous callers cannot read drafts or mutate pages',async()=>{assert.equal((await call('/admin/pages')).status,401);assert.equal((await call('/admin/pages/home',{method:'PUT',body:'{}'})).status,401);});
@@ -59,4 +60,22 @@ test('service pages start as drafts and service grids cannot publish broken draf
 test('FAQ accordion survives CMS sanitization with native toggle semantics',()=>{
  const html=cleanHtml('<details class="signage-faq-item"><summary>Question?</summary><p>Answer</p></details>');
  assert.match(html,/<details class="signage-faq-item">/);assert.match(html,/<summary>Question\?<\/summary>/);assert.doesNotMatch(html,/<details[^>]* open/);
+});
+
+test('image uploads are type-checked, stored and served',async()=>{
+ const login=await call('/auth/login',{method:'POST',body:JSON.stringify({email:'test@example.com',password:'Test-password-123456'})});cookie=login.headers.get('set-cookie').split(';')[0];
+ try{
+  const png=new Uint8Array([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a,0,0,0,13,0x49,0x48,0x44,0x52,0,0,0,1,0,0,0,1,8,6,0,0,0]);
+  const upload=(bytes,name)=>{const form=new FormData();form.append('file',new Blob([bytes]),name);return fetch(url+'/admin/media',{method:'POST',body:form,headers:{origin:headers.origin,cookie}});};
+  assert.equal((await upload(new TextEncoder().encode('<svg onload=alert(1)>'),'x.png')).status,400);
+  const ok=await upload(png,'pixel.png');assert.equal(ok.status,201);const {url:mediaUrl}=await ok.json();
+  const served=await fetch(url.replace(/\/api$/,'')+mediaUrl);assert.equal(served.headers.get('content-type'),'image/png');assert.deepEqual(new Uint8Array(await served.arrayBuffer()),png);
+ }finally{await call('/auth/logout',{method:'POST'});cookie=null;}
+});
+
+test('enquiry rate limit is shared through the database',async()=>{
+ const body=JSON.stringify({name:'Rate Test',email:'rate@example.com',subject:'Limit',message:'Hello'});const send=ip=>call('/enquiries',{method:'POST',body,headers:{'x-forwarded-for':ip}});
+ for(let i=0;i<8;i++)assert.equal((await send('203.0.113.9')).status,201);
+ const limited=await send('203.0.113.9');assert.equal(limited.status,429);assert.ok(limited.headers.get('retry-after'));
+ assert.equal((await send('203.0.113.10')).status,201);
 });

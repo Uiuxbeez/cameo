@@ -9,3 +9,6 @@ web/public/assets/
 test-results/
 playwright-report/
 *.log
+.dev.vars*
+!.dev.vars.example
+.wrangler/

@@ -25,3 +25,10 @@ test('sitemap excludes drafts via API, noindex pages and alternate canonicals',a
  const fetchOriginal=globalThis.fetch;globalThis.fetch=async()=>Response.json([{slug:'home',seo:{},updatedAt:'2026-01-01'},{slug:'private',seo:{noindex:true},updatedAt:'2026-01-01'},{slug:'duplicate',seo:{canonical:'https://example.com/other'},updatedAt:'2026-01-01'}]);
  try{const r=await onRequest({request:new Request('https://example.com/sitemap.xml'),env:{API_ORIGIN:'https://api.example.com'},next:()=>{}});const xml=await r.text();assert.match(xml,/<loc>https:\/\/example.com\/<\/loc>/);assert.ok(!xml.includes('private'));assert.ok(!xml.includes('duplicate'));}finally{globalThis.fetch=fetchOriginal;}
 });
+test('Pages proxy uses the API service binding and forwards the visitor IP',async()=>{
+ const {onRequest:proxy}=await import('../functions/api/[[path]].js');let seen;
+ const env={API:{fetch:async req=>{seen=req;return Response.json({ok:true});}}};
+ const r=await proxy({request:new Request('https://example.com/api/pages/home?x=1',{headers:{'cf-connecting-ip':'198.51.100.7','x-forwarded-for':'spoofed'}}),env});
+ assert.equal(r.status,200);assert.equal(new URL(seen.url).pathname+new URL(seen.url).search,'/api/pages/home?x=1');assert.equal(seen.headers.get('x-forwarded-for'),'198.51.100.7');
+ assert.equal((await proxy({request:new Request('https://example.com/api/health'),env:{}})).status,503);
+});
