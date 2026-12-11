@@ -1,0 +1,1465 @@
+{
+ "start": "2026-12-11T04:47:54.984Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-11T05:25:47.963Z",
+   "mode": "hook",
+   "host": "claude",
+   "status": "fail",
+   "fails": 150,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false,
+   "decision": "block",
+   "reason": "150 FAILs remain (not a round: the gate has not been run by hand in this build yet):"
+  },
+  {
+   "at": "2026-12-11T05:28:53.502Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 43,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-11T05:32:27.817Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 26,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-11T05:35:35.393Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 26,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-11T05:35:46.935Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": true
+  },
+  {
+   "at": "2026-12-11T07:24:45.923Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "dist/index.html",
+  "dir": "V:\\Work files\\Github\\cameo",
+  "kind": "service",
+  "start": "2026-12-11T04:47:54.984Z",
+  "by": "start.mjs",
+  "url": null,
+  "root": "dist",
+  "category": "commercial signage and wayfinding",
+  "primary": "Request a quote"
+ },
+ "roundKey": "9e26b480297cc67c:2bf9b2d0",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "9e26b480297cc67c",
+ "page": "dist/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "copy-headings",
+    "where": "div.cx-row:nth-of-type(2) > div.cx-cards > a.cx-card:nth-of-type(1) > h3 \"Wall and window graphics\"",
+    "msg": "\"Wall and window graphics\" names no product, part, place or section (23 headings like it; at most one brand line per page) (and 22 more like it: \"LED screens\", \"Vehicle branding\", \"Exhibition stands\", \"Display stands\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "div.cx-row:nth-of-type(2) > div.cx-cards > a.cx-card:nth-of-type(1) > h3 \"Wall and window graphics\""
+    ]
+   },
+   {
+    "check": "copy-actions",
+    "where": "div.container > div.cx-split > div.cx-split-text > a.primary-btn \"Request a quote\"",
+    "msg": "6 actions in the hero (\"View projects\", \"Request a quote\", \"Request a quote\", \"Request a quote\", \"+\", \"−\"); at most 2",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-actions"
+    ],
+    "wheres": [
+     "div.container > div.cx-split > div.cx-split-text > a.primary-btn \"Request a quote\""
+    ]
+   },
+   {
+    "check": "contrast",
+    "where": "div.main-menu-wrapper > ul.main-nav > li.active > a \"HOME\"",
+    "msg": "body text over a picture reads at 4.2:1 at its worst tenth (needs 4.5:1)",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "contrast"
+    ],
+    "wheres": [
+     "div.main-menu-wrapper > ul.main-nav > li.active > a \"HOME\""
+    ]
+   },
+   {
+    "check": "links",
+    "where": "div.row.g-5 > div.col-lg-4 > div.social-icon.cameo-footer-social > a:nth-of-type(1) \"Facebook\"",
+    "msg": "\"Facebook\" goes to \"#\", nowhere",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "links"
+    ],
+    "wheres": [
+     "div.row.g-5 > div.col-lg-4 > div.social-icon.cameo-footer-social > a:nth-of-type(1) \"Facebook\""
+    ]
+   },
+   {
+    "check": "links",
+    "where": "div.row.g-5 > div.col-lg-4 > div.social-icon.cameo-footer-social > a:nth-of-type(2) \"Instagram\"",
+    "msg": "\"Instagram\" goes to \"#\", nowhere",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "links"
+    ],
+    "wheres": [
+     "div.row.g-5 > div.col-lg-4 > div.social-icon.cameo-footer-social > a:nth-of-type(2) \"Instagram\""
+    ]
+   },
+   {
+    "check": "links",
+    "where": "div.row.g-5 > div.col-lg-4 > div.social-icon.cameo-footer-social > a:nth-of-type(3) \"LinkedIn\"",
+    "msg": "\"LinkedIn\" goes to \"#\", nowhere",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "links"
+    ],
+    "wheres": [
+     "div.row.g-5 > div.col-lg-4 > div.social-icon.cameo-footer-social > a:nth-of-type(3) \"LinkedIn\""
+    ]
+   },
+   {
+    "check": "phone-number",
+    "where": "div.header-top > div.container-fluid > div.d-flex.align-items-center > div.d-flex.align-items-center \"+971 4 22 33 716\"",
+    "msg": "a phone number in international format: \"+971 4 22 33 716\"; a visitor can dial it and reach a stranger (and 4 more like it: div.container > div.row.g-5 > div.col-lg-4 > p:nth-of-type(2), div.container-fluid > div.d-flex.align-items-center > div.d-flex.align-items-center > a.text-white:nth-of-type(1), div.row.g-5 > div.col-lg-4 > p:nth-of-type(2) > a, ...)",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "div.header-top > div.container-fluid > div.d-flex.align-items-center > div.d-flex.align-items-center \"+971 4 22 33 716\""
+    ]
+   },
+   {
+    "check": "phone-number",
+    "where": "div#root > div > nav.cameo-contact-rail > a:nth-of-type(1) \"https://wa.me/971501471867\"",
+    "msg": "a WhatsApp link calls a number in a real dialable format: \"https://wa.me/971501471867\"; a visitor can dial it and reach a stranger (not shown at this width: a closed part, a tab, a slide or a hidden link)",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "div#root > div > nav.cameo-contact-rail > a:nth-of-type(1) \"https://wa.me/971501471867\""
+    ]
+   },
+   {
+    "check": "a11y-name",
+    "where": "div#cameo-uae-map > div.leaflet-pane.leaflet-map-pane:nth-of-type(1) > div.leaflet-pane.leaflet-marker-pane:nth-of-type(4) > div.leaflet-marker-icon.cameo-live-pin-wrap:nth-of-type(1)",
+    "msg": "a div[role=button] with no accessible name: a screen reader says only \"link\" or \"button\"",
+    "fix": "give the control words: its text, or an aria-label in the page's language for an icon-only button",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "a11y-name"
+    ],
+    "wheres": [
+     "div#cameo-uae-map > div.leaflet-pane.leaflet-map-pane:nth-of-type(1) > div.leaflet-pane.leaflet-marker-pane:nth-of-type(4) > div.leaflet-marker-icon.cameo-live-pin-wrap:nth-of-type(1)"
+    ]
+   },
+   {
+    "check": "a11y-name",
+    "where": "div#cameo-uae-map > div.leaflet-pane.leaflet-map-pane:nth-of-type(1) > div.leaflet-pane.leaflet-marker-pane:nth-of-type(4) > div.leaflet-marker-icon.cameo-live-pin-wrap:nth-of-type(2)",
+    "msg": "a div[role=button] with no accessible name: a screen reader says only \"link\" or \"button\"",
+    "fix": "give the control words: its text, or an aria-label in the page's language for an icon-only button",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "a11y-name"
+    ],
+    "wheres": [
+     "div#cameo-uae-map > div.leaflet-pane.leaflet-map-pane:nth-of-type(1) > div.leaflet-pane.leaflet-marker-pane:nth-of-type(4) > div.leaflet-marker-icon.cameo-live-pin-wrap:nth-of-type(2)"
+    ]
+   },
+   {
+    "check": "a11y-name",
+    "where": "div#cameo-uae-map > div.leaflet-pane.leaflet-map-pane:nth-of-type(1) > div.leaflet-pane.leaflet-marker-pane:nth-of-type(4) > div.leaflet-marker-icon.cameo-live-pin-wrap:nth-of-type(3)",
+    "msg": "a div[role=button] with no accessible name: a screen reader says only \"link\" or \"button\"",
+    "fix": "give the control words: its text, or an aria-label in the page's language for an icon-only button",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "a11y-name"
+    ],
+    "wheres": [
+     "div#cameo-uae-map > div.leaflet-pane.leaflet-map-pane:nth-of-type(1) > div.leaflet-pane.leaflet-marker-pane:nth-of-type(4) > div.leaflet-marker-icon.cameo-live-pin-wrap:nth-of-type(3)"
+    ]
+   },
+   {
+    "check": "a11y-name",
+    "where": "div.search-content-form > form > div.input-group > button.btn.btn-primary",
+    "msg": "a button with no accessible name: a screen reader says only \"link\" or \"button\"",
+    "fix": "give the control words: its text, or an aria-label in the page's language for an icon-only button",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "a11y-name"
+    ],
+    "wheres": [
+     "div.search-content-form > form > div.input-group > button.btn.btn-primary"
+    ]
+   },
+   {
+    "check": "field-label",
+    "where": "div.search-content-form > form > div.input-group > input.form-control",
+    "msg": "a input[type=text] without a label you can see: only a placeholder (\"Search\") names it",
+    "fix": "put a <label for> with the field's name above it (references/system.md, Forms); a placeholder is no label",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "field-label"
+    ],
+    "wheres": [
+     "div.search-content-form > form > div.input-group > input.form-control"
+    ]
+   },
+   {
+    "check": "focus-ring",
+    "where": "button:focus:not(:focus-visible)",
+    "msg": "\"button:focus:not(:focus-visible)\" in bootstrap.min.css removes the focus outline and sets nothing in its place",
+    "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-ring"
+    ],
+    "wheres": [
+     "button:focus:not(:focus-visible)"
+    ]
+   },
+   {
+    "check": "focus-ring",
+    "where": ".form-control-plaintext:focus",
+    "msg": "\".form-control-plaintext:focus\" in bootstrap.min.css removes the focus outline and sets nothing in its place",
+    "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-ring"
+    ],
+    "wheres": [
+     ".form-control-plaintext:focus"
+    ]
+   },
+   {
+    "check": "focus-ring",
+    "where": ".form-range:focus",
+    "msg": "\".form-range:focus\" in bootstrap.min.css removes the focus outline and sets nothing in its place",
+    "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-ring"
+    ],
+    "wheres": [
+     ".form-range:focus"
+    ]
+   },
+   {
+    "check": "focus-ring",
+    "where": ".noUi-horizontal .noUi-handle:focus",
+    "msg": "\".noUi-horizontal .noUi-handle:focus\" in style.css removes the focus outline and sets nothing in its place",
+    "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-ring"
+    ],
+    "wheres": [
+     ".noUi-horizontal .noUi-handle:focus"
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page service --photo) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "hidden-content",
+    "where": "div.leaflet-pane.leaflet-tile-pane > div.leaflet-layer > div.leaflet-tile-container.leaflet-zoom-animated > img.leaflet-tile.leaflet-tile-loaded:nth-of-type(9) \"the photograph 53.png\"",
+    "msg": "with reduced motion asked for 2 lines stay hidden on screen 9, 0.7 s after it was scrolled to (pushed out of its overflow-hidden mask by a transform): \"the photograph 53.pn\": the page shows it only when a script reveals it",
+    "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hidden-content"
+    ],
+    "wheres": [
+     "div.leaflet-pane.leaflet-tile-pane > div.leaflet-layer > div.leaflet-tile-container.leaflet-zoom-animated > img.leaflet-tile.leaflet-tile-loaded:nth-of-type(9) \"the photograph 53.png\""
+    ]
+   },
+   {
+    "check": "hidden-content",
+    "where": "div.leaflet-pane.leaflet-tile-pane > div.leaflet-layer > div.leaflet-tile-container.leaflet-zoom-animated > img.leaflet-tile.leaflet-tile-loaded:nth-of-type(8) \"the photograph 56.png\"",
+    "msg": "with reduced motion asked for 3 lines stay hidden on screen 10, 0.7 s after it was scrolled to (pushed out of its overflow-hidden mask by a transform): \"the photograph 56.pn\", \"the photograph 56.pn\": the page shows it only when a script reveals it",
+    "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hidden-content"
+    ],
+    "wheres": [
+     "div.leaflet-pane.leaflet-tile-pane > div.leaflet-layer > div.leaflet-tile-container.leaflet-zoom-animated > img.leaflet-tile.leaflet-tile-loaded:nth-of-type(8) \"the photograph 56.png\""
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "div#root > div > div.main-wrapper > footer.footer.cameo-footer \"Al Qusais Industrial AreaAl Qusais 1 - D\"",
+    "msg": "the hero ends at 9450px on a 900px screen, 8550px below the fold: it ends at the fold, 1px either way (SR-1)",
+    "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "div#root > div > div.main-wrapper > footer.footer.cameo-footer \"Al Qusais Industrial AreaAl Qusais 1 - D\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#root > div > div.main-wrapper > header.header.header-six \"Home About Us Services All ServicesWayfi\"",
+    "msg": "the nav's content runs 85px from the left and 85px from the right (read from its outermost blocks: no .wrap): the page's container starts at 60px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#root > div > div.main-wrapper > header.header.header-six \"Home About Us Services All ServicesWayfi\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#root > div > div.main-wrapper > footer.footer.cameo-footer \"Al Qusais Industrial AreaAl Qusais 1 - D\"",
+    "msg": "the content of section 1 runs 60px from the left and 60px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#root > div > div.main-wrapper > footer.footer.cameo-footer \"Al Qusais Industrial AreaAl Qusais 1 - D\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#root \"Home About Us Services All ServicesWayfi\"",
+    "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#root \"Home About Us Services All ServicesWayfi\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.main-wrapper > footer.footer.cameo-footer > div.container > div.cameo-footer-copyright \"Copyright © 2026 Cameo Advertising LLC, \"",
+    "msg": "1 text block starts on a left line at x 428, 368px from the container's left: text starts on the container's left, or on one split line (x 620, 732, 844) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.main-wrapper > footer.footer.cameo-footer > div.container > div.cameo-footer-copyright \"Copyright © 2026 Cameo Advertising LLC, \""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "div.main-wrapper > footer.footer.cameo-footer > div.container > div.row.g-5 \"Al Qusais Industrial AreaAl Qusais 1 - D\"",
+    "msg": "a row of 3 items: its first item starts at 72px, the container's left line at 60px; its last item ends at 1368px, the container's right line at 1380px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div.main-wrapper > footer.footer.cameo-footer > div.container > div.row.g-5 \"Al Qusais Industrial AreaAl Qusais 1 - D\""
+    ]
+   },
+   {
+    "check": "nav-covers",
+    "where": "div#root > div > nav.cameo-contact-rail",
+    "msg": "sits on top of the text \"Our own team handles design, material se\" while the page scrolls: part of the line shows beside it",
+    "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "nav-covers"
+    ],
+    "wheres": [
+     "div#root > div > nav.cameo-contact-rail"
+    ]
+   },
+   {
+    "check": "collide",
+    "where": "div#root > div > div.main-wrapper > header.header.header-six \"Home About Us Services Projects Clients \"",
+    "msg": "at the top of the page the fixed bar covers the picture \"img: Illuminated Al Madina Hyper\": nothing scrolls it out from under the bar",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "collide"
+    ],
+    "wheres": [
+     "div#root > div > div.main-wrapper > header.header.header-six \"Home About Us Services Projects Clients \""
+    ]
+   },
+   {
+    "check": "collide",
+    "where": "div > div.main-wrapper > div.hero-section-one.cameo-hero-slider > div.header-top \"+971 4 22 33 716 info@cameoadvt.com Al Q\"",
+    "msg": "at the top of the page the fixed bar covers the picture \"img: Illuminated Al Madina Hyper\": nothing scrolls it out from under the bar",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "collide"
+    ],
+    "wheres": [
+     "div > div.main-wrapper > div.hero-section-one.cameo-hero-slider > div.header-top \"+971 4 22 33 716 info@cameoadvt.com Al Q\""
+    ]
+   },
+   {
+    "check": "menu-toggle",
+    "where": "button#mobile_btn \"Open navigation menu\"",
+    "msg": "the menu button (\"Open navigation menu\") has no aria-expanded: a screen reader cannot tell the menu is open or shut",
+    "fix": "use the starter's button: <button class=\"nav__toggle\" type=\"button\" aria-expanded=\"false\" aria-label=\"Menu\">; system.js flips it",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "menu-toggle"
+    ],
+    "wheres": [
+     "button#mobile_btn \"Open navigation menu\""
+    ]
+   },
+   {
+    "check": "tap-size",
+    "where": "div.container-fluid > div.d-flex.align-items-center > div.d-flex.align-items-center > a.text-white:nth-of-type(2) \"info@cameoadvt.com\"",
+    "msg": "a 118x20px tap target: 0px from the next one (\"\"), so a thumb lands on the wrong one",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "tap-size"
+    ],
+    "wheres": [
+     "div.container-fluid > div.d-flex.align-items-center > div.d-flex.align-items-center > a.text-white:nth-of-type(2) \"info@cameoadvt.com\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "stagger",
+    "where": "footer.footer.cameo-footer > div.container > div.row.g-5 > div.col-lg-4 \"Al Qusais Industrial Area Al Qusais 1 - \"",
+    "msg": "3 rows start at 2 different left offsets (+0, +22, +22px)",
+    "fix": "start every row of the list on one left edge",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "div.container > div.row.g-5 > div.col-lg-5.col-md-8 > h3.footer-title \"Services\"",
+    "msg": "two common left edges of one section 4px apart: 516px (4 elements, like this one) and 512px (12)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "busy-ground",
+    "where": "div.col-lg-3.col-md-4 > ul > li:nth-of-type(4) > a \"Our Clients\"",
+    "msg": "text over a detailed part of a picture (its ground changes by 1.7 L* from one pixel to the next under the words)",
+    "fix": "move the text to a calm part of the picture, or put it on a panel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.main-menu-wrapper > ul.main-nav > li:nth-of-type(2) > a \"ABOUT US\"",
+    "msg": "\"ABOUT US\" goes to /about-us, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.main-menu-wrapper > ul.main-nav > li:nth-of-type(3) > a \"SERVICES\"",
+    "msg": "\"SERVICES\" goes to /services, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "li:nth-of-type(3) > ul.submenu > li:nth-of-type(2) > a \"Wayfinding Signage\"",
+    "msg": "\"Wayfinding Signage\" goes to /service-wayfinding-signage, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "li:nth-of-type(3) > ul.submenu > li:nth-of-type(3) > a \"Outdoor Signage\"",
+    "msg": "\"Outdoor Signage\" goes to /service-outdoor-signage, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "li:nth-of-type(3) > ul.submenu > li:nth-of-type(4) > a \"Indoor Signage\"",
+    "msg": "\"Indoor Signage\" goes to /service-indoor-signage, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "li:nth-of-type(3) > ul.submenu > li:nth-of-type(5) > a \"Graphics\"",
+    "msg": "\"Graphics\" goes to /service-graphics, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "li:nth-of-type(3) > ul.submenu > li:nth-of-type(6) > a \"LED Screen\"",
+    "msg": "\"LED Screen\" goes to /service-led-screen, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "li:nth-of-type(3) > ul.submenu > li:nth-of-type(7) > a \"Vehicle Branding\"",
+    "msg": "\"Vehicle Branding\" goes to /service-vehicle-branding, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "div.cx-cases > article.cx-case:nth-of-type(3) > figure.cx-photo > img \"wellington-illuminated-lettering.jpeg\"",
+    "msg": "17 photographs in more than one look: lightness from 0.13 to 0.93; saturation from 0.00 to 0.43; warm and cool photographs mixed (b* -7 to +15); the odd one out is wellington-illuminated-lettering.jpeg",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-family",
+    "where": "div#root > div > div.main-wrapper > header.header.header-six",
+    "msg": "the nav's links come in 3 sizes (13, 20, 21px)",
+    "fix": "keep one nav on every screen: the same bar, fill, links and type",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "div.container-fluid > nav.navbar.navbar-expand-lg > div.nav.header-items > a.primary-btn \"Request a Quote\"",
+    "msg": "its label sits 21px off-centre (40px of room at the left, 19px at the right) (and 4 more like it: \"View projects\", \"Request a quote\", \"Request a quote\", \"Request a quote\")",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "orphan",
+    "where": "div.cx-row:nth-of-type(1) > div.cx-head-row > div.cx-head > p.cx-lead \"Retail, logistics, real estate and jewel\"",
+    "msg": "its last line holds only \"UAE.\"",
+    "fix": "rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "split-align",
+    "where": "section#cx-about > div.container > div.cx-split \"Cameo Advertising is a signage design-an\"",
+    "msg": "the splits sit two ways: 1 to the top of the taller side (\"Cameo Advertising is a\"); 1 to the middle of the taller side (\"Survey and design\")",
+    "fix": "set every split one way: the text to the top of its visual, or every one centred on it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-action",
+    "where": "div.container > div.cx-split > div.cx-split-text > a.primary-btn",
+    "msg": "the hero's second button \"Request a quote\" starts 6707px below the first screen (900px tall): it is not seen on load",
+    "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-action",
+    "where": "div.container > div.cameo-locations-layout > div.cameo-locations-copy > a.primary-btn.cx-loc-cta",
+    "msg": "the hero's second button \"Request a quote\" starts 7841px below the first screen (900px tall): it is not seen on load",
+    "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-action",
+    "where": "div.leaflet-control-container > div.leaflet-top.leaflet-left > div.leaflet-control-zoom.leaflet-bar > a.leaflet-control-zoom-in",
+    "msg": "the hero's second button \"+\" starts 7332px below the first screen (900px tall): it is not seen on load",
+    "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-action",
+    "where": "div.leaflet-control-container > div.leaflet-top.leaflet-left > div.leaflet-control-zoom.leaflet-bar > a.leaflet-control-zoom-out",
+    "msg": "the hero's second button \"−\" starts 7376px below the first screen (900px tall): it is not seen on load",
+    "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "div.main-menu-wrapper > ul.main-nav > li.active:nth-of-type(1) > a \"Home\"",
+    "msg": "the first Tab stop is \"Home\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks og:image, theme-color: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.container-fluid > nav.navbar.navbar-expand-lg > div.nav.header-items > button.cameo-theme-toggle",
+    "msg": "a 40x40px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.container-fluid > nav.navbar.navbar-expand-lg > div.nav.header-items > a.primary-btn \"Request a Quote\"",
+    "msg": "a 146x43px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.container-fluid > div.d-flex.align-items-center > div.d-flex.align-items-center > a.text-white:nth-of-type(1) \"+971 4 22 33 716\"",
+    "msg": "a 108x20px tap target (and 1 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.cameo-locations-layout > div.cameo-locations-copy > article.cameo-location-feature > a.cameo-location-arrow",
+    "msg": "a 40x40px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div#cameo-uae-map > div.leaflet-pane.leaflet-map-pane > div.leaflet-pane.leaflet-marker-pane > div.leaflet-marker-icon.cameo-live-pin-wrap:nth-of-type(1)",
+    "msg": "a 40x40px tap target (and 2 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.row.g-5 > div.col-lg-4 > div.social-icon.cameo-footer-social > a:nth-of-type(1)",
+    "msg": "a 34x34px tap target (and 2 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "div.col-lg-5.col-md-8 > ul.cameo-footer-services > li:nth-of-type(4) > a \"Graphics\"",
+    "msg": "two common left edges of one section 8px apart: 209px (3 elements, like this one) and 201px (4)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "busy-ground",
+    "where": "div.row > div.col-lg-10 > div.banner-content-one > p.cx-hero-lead \"Design drawings, fabrication and install\"",
+    "msg": "text over a detailed part of a picture (its ground changes by 1.6 L* from one pixel to the next under the words) (and 2 more like it: \"Al Qusais Industrial Are\", \"+971 4 22 33 716\")",
+    "fix": "move the text to a calm part of the picture, or put it on a panel",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "div.leaflet-pane.leaflet-tile-pane > div.leaflet-layer > div.leaflet-tile-container.leaflet-zoom-animated > img.leaflet-tile.leaflet-tile-loaded:nth-of-type(2) \"55.png\"",
+    "msg": "17 photographs in more than one look: lightness from 0.13 to 0.93; saturation from 0.03 to 0.57; warm and cool photographs mixed (b* -7 to +23); the odd one out is 55.png",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stranded-action",
+    "where": "div.container > div.cameo-locations-layout > div.cameo-locations-copy > a.primary-btn.cx-loc-cta \"Request a quote\"",
+    "msg": "stands 480px down from the nearest text of its block (\"Al Qusais Industrial Area, Dub\")",
+    "fix": "put the button under or beside the text it belongs to",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-weight",
+    "where": "div.cx-cards > a.cx-card:nth-of-type(1) > figure.cx-photo > img \"fresh-produce-indoor-signage.jpeg\"",
+    "msg": "16 photographs are 3x or more wider than drawn on the phone, with no srcset: fresh-produce-indoor-signage.jpeg is 1600px (584 KB, lazy) for a 366px frame; on a phone it arrives late and its frame shows only its ground until then",
+    "fix": "give each photograph srcset and sizes (a 800px and a 1600px file), or a smaller file: the frame never shows empty",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-exclaim",
+    "msg": "2 lines with an exclamation mark",
+    "fix": "end on a full stop: copy.md bans exclamation marks (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x2: \"The team carefully un...\", \"Excellent service, go...\"",
+    "exact": false
+   },
+   {
+    "check": "copy-stat-strip",
+    "msg": "stat strip x1",
+    "fix": "a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x1: \"500+ / 200+ / 30+ / 100%\"",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 142,
+   "layout": 14
+  }
+ },
+ "open": [
+  {
+   "check": "copy-headings",
+   "where": "div.cx-row:nth-of-type(2) > div.cx-cards > a.cx-card:nth-of-type(1) > h3 \"Wall and window graphics\"",
+   "msg": "\"Wall and window graphics\" names no product, part, place or section (23 headings like it; at most one brand line per page) (and 22 more like it: \"LED screens\", \"Vehicle branding\", \"Exhibition stands\", \"Display stands\", ...)",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "div.cx-row:nth-of-type(2) > div.cx-cards > a.cx-card:nth-of-type(1) > h3 \"Wall and window graphics\""
+   ]
+  },
+  {
+   "check": "contrast",
+   "where": "div.main-menu-wrapper > ul.main-nav > li.active > a \"HOME\"",
+   "msg": "body text over a picture reads at 4.2:1 at its worst tenth (needs 4.5:1)",
+   "fix": "put the text on a calm part of the picture, or on a solid panel",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "contrast"
+   ],
+   "wheres": [
+    "div.main-menu-wrapper > ul.main-nav > li.active > a \"HOME\""
+   ]
+  },
+  {
+   "check": "links",
+   "where": "div.row.g-5 > div.col-lg-4 > div.social-icon.cameo-footer-social > a:nth-of-type(1) \"Facebook\"",
+   "msg": "\"Facebook\" goes to \"#\", nowhere",
+   "fix": "point every link at a real section, page or file",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "links"
+   ],
+   "wheres": [
+    "div.row.g-5 > div.col-lg-4 > div.social-icon.cameo-footer-social > a:nth-of-type(1) \"Facebook\""
+   ]
+  },
+  {
+   "check": "links",
+   "where": "div.row.g-5 > div.col-lg-4 > div.social-icon.cameo-footer-social > a:nth-of-type(2) \"Instagram\"",
+   "msg": "\"Instagram\" goes to \"#\", nowhere",
+   "fix": "point every link at a real section, page or file",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "links"
+   ],
+   "wheres": [
+    "div.row.g-5 > div.col-lg-4 > div.social-icon.cameo-footer-social > a:nth-of-type(2) \"Instagram\""
+   ]
+  },
+  {
+   "check": "links",
+   "where": "div.row.g-5 > div.col-lg-4 > div.social-icon.cameo-footer-social > a:nth-of-type(3) \"LinkedIn\"",
+   "msg": "\"LinkedIn\" goes to \"#\", nowhere",
+   "fix": "point every link at a real section, page or file",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "links"
+   ],
+   "wheres": [
+    "div.row.g-5 > div.col-lg-4 > div.social-icon.cameo-footer-social > a:nth-of-type(3) \"LinkedIn\""
+   ]
+  },
+  {
+   "check": "a11y-name",
+   "where": "div#cameo-uae-map > div.leaflet-pane.leaflet-map-pane:nth-of-type(1) > div.leaflet-pane.leaflet-marker-pane:nth-of-type(4) > div.leaflet-marker-icon.cameo-live-pin-wrap:nth-of-type(1)",
+   "msg": "a div[role=button] with no accessible name: a screen reader says only \"link\" or \"button\"",
+   "fix": "give the control words: its text, or an aria-label in the page's language for an icon-only button",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "a11y-name"
+   ],
+   "wheres": [
+    "div#cameo-uae-map > div.leaflet-pane.leaflet-map-pane:nth-of-type(1) > div.leaflet-pane.leaflet-marker-pane:nth-of-type(4) > div.leaflet-marker-icon.cameo-live-pin-wrap:nth-of-type(1)"
+   ]
+  },
+  {
+   "check": "a11y-name",
+   "where": "div#cameo-uae-map > div.leaflet-pane.leaflet-map-pane:nth-of-type(1) > div.leaflet-pane.leaflet-marker-pane:nth-of-type(4) > div.leaflet-marker-icon.cameo-live-pin-wrap:nth-of-type(2)",
+   "msg": "a div[role=button] with no accessible name: a screen reader says only \"link\" or \"button\"",
+   "fix": "give the control words: its text, or an aria-label in the page's language for an icon-only button",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "a11y-name"
+   ],
+   "wheres": [
+    "div#cameo-uae-map > div.leaflet-pane.leaflet-map-pane:nth-of-type(1) > div.leaflet-pane.leaflet-marker-pane:nth-of-type(4) > div.leaflet-marker-icon.cameo-live-pin-wrap:nth-of-type(2)"
+   ]
+  },
+  {
+   "check": "a11y-name",
+   "where": "div#cameo-uae-map > div.leaflet-pane.leaflet-map-pane:nth-of-type(1) > div.leaflet-pane.leaflet-marker-pane:nth-of-type(4) > div.leaflet-marker-icon.cameo-live-pin-wrap:nth-of-type(3)",
+   "msg": "a div[role=button] with no accessible name: a screen reader says only \"link\" or \"button\"",
+   "fix": "give the control words: its text, or an aria-label in the page's language for an icon-only button",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "a11y-name"
+   ],
+   "wheres": [
+    "div#cameo-uae-map > div.leaflet-pane.leaflet-map-pane:nth-of-type(1) > div.leaflet-pane.leaflet-marker-pane:nth-of-type(4) > div.leaflet-marker-icon.cameo-live-pin-wrap:nth-of-type(3)"
+   ]
+  },
+  {
+   "check": "a11y-name",
+   "where": "div.search-content-form > form > div.input-group > button.btn.btn-primary",
+   "msg": "a button with no accessible name: a screen reader says only \"link\" or \"button\"",
+   "fix": "give the control words: its text, or an aria-label in the page's language for an icon-only button",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "a11y-name"
+   ],
+   "wheres": [
+    "div.search-content-form > form > div.input-group > button.btn.btn-primary"
+   ]
+  },
+  {
+   "check": "field-label",
+   "where": "div.search-content-form > form > div.input-group > input.form-control",
+   "msg": "a input[type=text] without a label you can see: only a placeholder (\"Search\") names it",
+   "fix": "put a <label for> with the field's name above it (references/system.md, Forms); a placeholder is no label",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "field-label"
+   ],
+   "wheres": [
+    "div.search-content-form > form > div.input-group > input.form-control"
+   ]
+  },
+  {
+   "check": "focus-ring",
+   "where": "button:focus:not(:focus-visible)",
+   "msg": "\"button:focus:not(:focus-visible)\" in bootstrap.min.css removes the focus outline and sets nothing in its place",
+   "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-ring"
+   ],
+   "wheres": [
+    "button:focus:not(:focus-visible)"
+   ]
+  },
+  {
+   "check": "focus-ring",
+   "where": ".form-control-plaintext:focus",
+   "msg": "\".form-control-plaintext:focus\" in bootstrap.min.css removes the focus outline and sets nothing in its place",
+   "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-ring"
+   ],
+   "wheres": [
+    ".form-control-plaintext:focus"
+   ]
+  },
+  {
+   "check": "focus-ring",
+   "where": ".form-range:focus",
+   "msg": "\".form-range:focus\" in bootstrap.min.css removes the focus outline and sets nothing in its place",
+   "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-ring"
+   ],
+   "wheres": [
+    ".form-range:focus"
+   ]
+  },
+  {
+   "check": "focus-ring",
+   "where": ".noUi-horizontal .noUi-handle:focus",
+   "msg": "\".noUi-horizontal .noUi-handle:focus\" in style.css removes the focus outline and sets nothing in its place",
+   "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-ring"
+   ],
+   "wheres": [
+    ".noUi-horizontal .noUi-handle:focus"
+   ]
+  },
+  {
+   "check": "hidden-content",
+   "where": "div.leaflet-pane.leaflet-tile-pane > div.leaflet-layer > div.leaflet-tile-container.leaflet-zoom-animated > img.leaflet-tile.leaflet-tile-loaded:nth-of-type(9) \"the photograph 53.png\"",
+   "msg": "with reduced motion asked for 2 lines stay hidden on screen 9, 0.7 s after it was scrolled to (pushed out of its overflow-hidden mask by a transform): \"the photograph 53.pn\": the page shows it only when a script reveals it",
+   "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hidden-content"
+   ],
+   "wheres": [
+    "div.leaflet-pane.leaflet-tile-pane > div.leaflet-layer > div.leaflet-tile-container.leaflet-zoom-animated > img.leaflet-tile.leaflet-tile-loaded:nth-of-type(9) \"the photograph 53.png\""
+   ]
+  },
+  {
+   "check": "hidden-content",
+   "where": "div.leaflet-pane.leaflet-tile-pane > div.leaflet-layer > div.leaflet-tile-container.leaflet-zoom-animated > img.leaflet-tile.leaflet-tile-loaded:nth-of-type(8) \"the photograph 56.png\"",
+   "msg": "with reduced motion asked for 3 lines stay hidden on screen 10, 0.7 s after it was scrolled to (pushed out of its overflow-hidden mask by a transform): \"the photograph 56.pn\", \"the photograph 56.pn\": the page shows it only when a script reveals it",
+   "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hidden-content"
+   ],
+   "wheres": [
+    "div.leaflet-pane.leaflet-tile-pane > div.leaflet-layer > div.leaflet-tile-container.leaflet-zoom-animated > img.leaflet-tile.leaflet-tile-loaded:nth-of-type(8) \"the photograph 56.png\""
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "div#root > div > div.main-wrapper > footer.footer.cameo-footer \"Al Qusais Industrial AreaAl Qusais 1 - D\"",
+   "msg": "the hero ends at 9450px on a 900px screen, 8550px below the fold: it ends at the fold, 1px either way (SR-1)",
+   "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "div#root > div > div.main-wrapper > footer.footer.cameo-footer \"Al Qusais Industrial AreaAl Qusais 1 - D\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#root > div > div.main-wrapper > header.header.header-six \"Home About Us Services All ServicesWayfi\"",
+   "msg": "the nav's content runs 85px from the left and 85px from the right (read from its outermost blocks: no .wrap): the page's container starts at 60px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#root > div > div.main-wrapper > header.header.header-six \"Home About Us Services All ServicesWayfi\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#root > div > div.main-wrapper > footer.footer.cameo-footer \"Al Qusais Industrial AreaAl Qusais 1 - D\"",
+   "msg": "the content of section 1 runs 60px from the left and 60px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#root > div > div.main-wrapper > footer.footer.cameo-footer \"Al Qusais Industrial AreaAl Qusais 1 - D\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#root \"Home About Us Services All ServicesWayfi\"",
+   "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#root \"Home About Us Services All ServicesWayfi\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.main-wrapper > footer.footer.cameo-footer > div.container > div.cameo-footer-copyright \"Copyright © 2026 Cameo Advertising LLC, \"",
+   "msg": "1 text block starts on a left line at x 428, 368px from the container's left: text starts on the container's left, or on one split line (x 620, 732, 844) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.main-wrapper > footer.footer.cameo-footer > div.container > div.cameo-footer-copyright \"Copyright © 2026 Cameo Advertising LLC, \""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "div.main-wrapper > footer.footer.cameo-footer > div.container > div.row.g-5 \"Al Qusais Industrial AreaAl Qusais 1 - D\"",
+   "msg": "a row of 3 items: its first item starts at 72px, the container's left line at 60px; its last item ends at 1368px, the container's right line at 1380px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div.main-wrapper > footer.footer.cameo-footer > div.container > div.row.g-5 \"Al Qusais Industrial AreaAl Qusais 1 - D\""
+   ]
+  },
+  {
+   "check": "nav-covers",
+   "where": "div#root > div > nav.cameo-contact-rail",
+   "msg": "sits on top of the text \"Our own team handles design, material se\" while the page scrolls: part of the line shows beside it",
+   "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "nav-covers"
+   ],
+   "wheres": [
+    "div#root > div > nav.cameo-contact-rail"
+   ]
+  },
+  {
+   "check": "collide",
+   "where": "div > div.main-wrapper > div.hero-section-one.cameo-hero-slider > div.header-top \"+971 4 22 33 716 info@cameoadvt.com Al Q\"",
+   "msg": "at the top of the page the fixed bar covers the picture \"img: Illuminated Al Madina Hyper\": nothing scrolls it out from under the bar",
+   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+   "widths": [
+    390,
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "collide"
+   ],
+   "wheres": [
+    "div > div.main-wrapper > div.hero-section-one.cameo-hero-slider > div.header-top \"+971 4 22 33 716 info@cameoadvt.com Al Q\""
+   ]
+  },
+  {
+   "check": "menu-toggle",
+   "where": "button#mobile_btn \"Open navigation menu\"",
+   "msg": "the menu button (\"Open navigation menu\") has no aria-expanded: a screen reader cannot tell the menu is open or shut",
+   "fix": "use the starter's button: <button class=\"nav__toggle\" type=\"button\" aria-expanded=\"false\" aria-label=\"Menu\">; system.js flips it",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "menu-toggle"
+   ],
+   "wheres": [
+    "button#mobile_btn \"Open navigation menu\""
+   ]
+  },
+  {
+   "check": "tap-size",
+   "where": "div.container-fluid > div.d-flex.align-items-center > div.d-flex.align-items-center > a.text-white:nth-of-type(2) \"info@cameoadvt.com\"",
+   "msg": "a 118x20px tap target: 0px from the next one (\"\"), so a thumb lands on the wrong one",
+   "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "tap-size"
+   ],
+   "wheres": [
+    "div.container-fluid > div.d-flex.align-items-center > div.d-flex.align-items-center > a.text-white:nth-of-type(2) \"info@cameoadvt.com\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "copy-actions",
+   "where": "div.container > div.cx-split > div.cx-split-text > a.primary-btn \"Request a quote\"",
+   "msg": "6 actions in the hero (\"View projects\", \"Request a quote\", \"Request a quote\", \"Request a quote\", \"+\", \"−\"); at most 2",
+   "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-actions"
+   ],
+   "wheres": [
+    "div.container > div.cx-split > div.cx-split-text > a.primary-btn \"Request a quote\""
+   ],
+   "reason": "Hero detection spans the whole #root app shell (see hero-screen ending at the footer); the hero itself has exactly two actions."
+  },
+  {
+   "check": "phone-number",
+   "where": "div.header-top > div.container-fluid > div.d-flex.align-items-center > div.d-flex.align-items-center \"+971 4 22 33 716\"",
+   "msg": "a phone number in international format: \"+971 4 22 33 716\"; a visitor can dial it and reach a stranger (and 4 more like it: div.container > div.row.g-5 > div.col-lg-4 > p:nth-of-type(2), div.container-fluid > div.d-flex.align-items-center > div.d-flex.align-items-center > a.text-white:nth-of-type(1), div.row.g-5 > div.col-lg-4 > p:nth-of-type(2) > a, ...)",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "div.header-top > div.container-fluid > div.d-flex.align-items-center > div.d-flex.align-items-center \"+971 4 22 33 716\""
+   ],
+   "reason": "Real business: +971 4 22 33 716 is Cameo Advertising's own published office line, shown site-wide by the shared header."
+  },
+  {
+   "check": "phone-number",
+   "where": "div#root > div > nav.cameo-contact-rail > a:nth-of-type(1) \"https://wa.me/971501471867\"",
+   "msg": "a WhatsApp link calls a number in a real dialable format: \"https://wa.me/971501471867\"; a visitor can dial it and reach a stranger (not shown at this width: a closed part, a tab, a slide or a hidden link)",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "div#root > div > nav.cameo-contact-rail > a:nth-of-type(1) \"https://wa.me/971501471867\""
+   ],
+   "reason": "Real business: the WhatsApp link is the client's own sales number in the site-wide contact rail, not a stand-in."
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page service --photo) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ],
+   "reason": "CMS page: the sanitizer strips scripts and inline custom properties, so a scripted moment cannot be added to page content; restyle only."
+  },
+  {
+   "check": "collide",
+   "where": "div#root > div > div.main-wrapper > header.header.header-six \"Home About Us Services Projects Clients \"",
+   "msg": "at the top of the page the fixed bar covers the picture \"img: Illuminated Al Madina Hyper\": nothing scrolls it out from under the bar",
+   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+   "widths": [
+    390,
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "collide"
+   ],
+   "wheres": [
+    "div#root > div > div.main-wrapper > header.header.header-six \"Home About Us Services Projects Clients \""
+   ],
+   "reason": "The site-wide transparent header deliberately overlays the hero photograph; the hero copy starts below it (200px top padding)."
+  }
+ ],
+ "warnCount": 35,
+ "at": "2026-12-11T05:35:35.394Z",
+ "session": "55229572-7430-4897-a809-25b2883bab16",
+ "manual": true,
+ "openTold": true
+}

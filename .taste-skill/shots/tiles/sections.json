@@ -1,0 +1,24 @@
+{
+ "url": "http://127.0.0.1:5300/index.html",
+ "views": {
+  "desktop": {
+   "width": 1440,
+   "height": 900,
+   "navH": 0,
+   "scrollHeight": 9450,
+   "screens": 10.5,
+   "sections": [],
+   "consoleErrors": []
+  },
+  "mobile": {
+   "width": 390,
+   "height": 844,
+   "navH": 0,
+   "scrollHeight": 14584,
+   "screens": 17.28,
+   "sections": [],
+   "consoleErrors": []
+  }
+ },
+ "at": "2026-12-11T05:11:01.476Z"
+}

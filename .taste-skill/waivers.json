@@ -1,0 +1,7 @@
+[
+ {"check": "phone-number", "target": "div.header-top", "reason": "Real business: +971 4 22 33 716 is Cameo Advertising's own published office line, shown site-wide by the shared header."},
+ {"check": "phone-number", "target": "nav.cameo-contact-rail", "reason": "Real business: the WhatsApp link is the client's own sales number in the site-wide contact rail, not a stand-in."},
+ {"check": "copy-actions", "target": "div.cx-split-text > a.primary-btn", "reason": "Hero detection spans the whole #root app shell (see hero-screen ending at the footer); the hero itself has exactly two actions."},
+ {"check": "collide", "target": "header.header.header-six", "reason": "The site-wide transparent header deliberately overlays the hero photograph; the hero copy starts below it (200px top padding)."},
+ {"check": "moment-none", "target": "(the page)", "reason": "CMS page: the sanitizer strips scripts and inline custom properties, so a scripted moment cannot be added to page content; restyle only."}
+]

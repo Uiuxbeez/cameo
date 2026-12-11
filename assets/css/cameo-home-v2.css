@@ -1,0 +1,262 @@
+/* Cameo homepage v2: type scale, section layout and hover layer.
+   Loaded only by the Home page (its CMS "styles" list) and scoped to html.cameo-home-v2.
+   Legacy style.css forces sizes/colours on p with high specificity, so text rules here use !important. */
+
+html.cameo-home-v2 {
+  --cx-bg: #ffffff; --cx-surface: #f4f3f1; --cx-ink: #111111; --cx-muted: #4d4d4d; --cx-line: #e3e1dd;
+  --cx-accent: #e91d25; --cx-accent-text: #c4121a; --cx-dark: #111111; --cx-dark-ink: #ffffff; --cx-dark-muted: #b8b8b8;
+  --cx-font: "Host Grotesk", system-ui, sans-serif;
+  --cx-gap: 24px; --cx-padt: 120px; --cx-padb: 96px; --cx-radius: 8px;
+  --cx-h1: clamp(38px, 5vw, 72px); --cx-h2: clamp(30px, 3.4vw, 48px); --cx-h3: clamp(18px, 1.45vw, 20px);
+  --cx-lead: clamp(18px, 1.45vw, 20px); --cx-body: 16px; --cx-small: 14px; --cx-label: 13px; --cx-stat: clamp(28px, 2.7vw, 38px);
+  --cx-ease: cubic-bezier(.2, .7, .2, 1);
+}
+html.cameo-home-v2[data-cameo-theme=dark] {
+  --cx-bg: #121212; --cx-surface: #1b1b1b; --cx-ink: #f2f2f2; --cx-muted: #bdbdbd; --cx-line: #2e2e2e; --cx-dark: #0a0a0a; --cx-accent-text: #ff5a61;
+}
+html.cameo-home-v2 body, html.cameo-home-v2 body *:not(.ti):not([class^="ti-"]):not([class*=" ti-"]):not(.fa):not([class*="fa-"]) {
+  font-family: var(--cx-font) !important;
+}
+
+/* ---------- Hero ---------- */
+html.cameo-home-v2.cameo-home.cameo-skin2 .cameo-hero-slider .banner-section-one { min-height: 100svh; padding: 200px 0 96px; box-sizing: border-box; }
+html.cameo-home-v2 .hero-section-one .banner-details-one { padding: 0; }
+html.cameo-home-v2 .hero-section-one .banner-content-one h1.title {
+  font-size: var(--cx-h1); font-weight: 400; line-height: 1.04; letter-spacing: -0.035em; text-transform: none; margin: 0 0 28px; max-width: 14ch;
+}
+html.cameo-home-v2 .hero-section-one .banner-content-one h1.title span { display: block; }
+html.cameo-home-v2 body .hero-section-one .cx-hero-lead {
+  font-size: var(--cx-lead) !important; line-height: 1.5 !important; color: rgba(255,255,255,.88) !important; max-width: 40ch; margin: 0 0 40px;
+}
+html.cameo-home-v2 .hero-section-one .banner-content-one .banner-btn .primary-btn,
+html.cameo-home-v2 .hero-section-one .banner-content-one .banner-btn .secondary-btn { min-height: 52px; padding: 14px 26px; font-size: 16px; font-weight: 500; }
+html.cameo-home-v2 .hero-section-one .banner-scroll-btn { display: none; }
+
+/* ---------- Section shell ---------- */
+html.cameo-home-v2 .cx-section {
+  position: relative; background: var(--cx-bg); color: var(--cx-ink);
+  min-height: 100svh; padding: var(--cx-padt) 0 var(--cx-padb); box-sizing: border-box;
+}
+html.cameo-home-v2 .cx-section.cx-h2 { min-height: 200svh; }
+html.cameo-home-v2 .cx-surface { background: var(--cx-surface); }
+html.cameo-home-v2 .cx-dark { background: var(--cx-dark); color: var(--cx-dark-ink); --cx-ink: var(--cx-dark-ink); --cx-muted: var(--cx-dark-muted); --cx-line: #2a2a2a; --cx-accent-text: #ff5a61; }
+html.cameo-home-v2 .cx-section .container { position: relative; z-index: 1; }
+
+html.cameo-home-v2 body .cx-section :is(h2, h3) { font-family: var(--cx-font) !important; color: var(--cx-ink); text-transform: none; }
+html.cameo-home-v2 body .cx-section h2 { font-size: var(--cx-h2) !important; font-weight: 400 !important; line-height: 1.1 !important; letter-spacing: -0.03em !important; margin: 0 !important; max-width: 26ch; }
+html.cameo-home-v2 body .cx-section h3 { font-size: var(--cx-h3) !important; font-weight: 500 !important; line-height: 1.3 !important; letter-spacing: -0.01em !important; margin: 0 0 8px !important; }
+html.cameo-home-v2 body .cx-section :is(p, li, dd, summary) { font-size: var(--cx-body) !important; line-height: 1.625 !important; color: var(--cx-muted) !important; letter-spacing: 0 !important; }
+html.cameo-home-v2 body .cx-section p { margin: 0 0 16px; max-width: 62ch; }
+
+html.cameo-home-v2 .cx-head { margin-bottom: 48px; max-width: 760px; }
+html.cameo-home-v2 body .cx-section .cx-eyebrow { font-size: var(--cx-label) !important; font-weight: 500; color: var(--cx-accent-text) !important; margin: 0 0 16px; line-height: 1.2 !important; }
+html.cameo-home-v2 body .cx-section .cx-lead { font-size: var(--cx-lead) !important; line-height: 1.5 !important; margin: 20px 0 0; max-width: 52ch; }
+
+/* Links and buttons */
+html.cameo-home-v2 .cx-section .primary-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 14px 26px; font-size: 16px; font-weight: 500; transition: transform .2s var(--cx-ease), background-color .2s; }
+html.cameo-home-v2 .cx-section .primary-btn:hover { transform: translateY(-1px); }
+html.cameo-home-v2 .cx-section .primary-btn:active, html.cameo-home-v2 .hero-section-one .banner-btn a:active { transform: translateY(1px) scale(.98); }
+html.cameo-home-v2 .cx-link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 500; color: var(--cx-ink);
+  background: linear-gradient(currentColor, currentColor) left calc(100% - 8px) / 0 1px no-repeat; transition: background-size .3s var(--cx-ease);
+}
+html.cameo-home-v2 .cx-link:hover { color: var(--cx-ink); background-size: 100% 1px; }
+
+/* Keyboard focus */
+html.cameo-home-v2 :is(.cx-section, .hero-section-one) :is(a, button, summary):focus-visible { outline: 2px solid var(--cx-accent) !important; outline-offset: 4px !important; border-radius: 4px; }
+
+/* Photos: one ratio per row, zoom inside the frame on hover */
+html.cameo-home-v2 .cx-photo { margin: 0; overflow: hidden; border-radius: var(--cx-radius); aspect-ratio: 4 / 3; background: var(--cx-surface); }
+html.cameo-home-v2 .cx-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--cx-ease); }
+html.cameo-home-v2 .cx-photo--tall { aspect-ratio: 4 / 5; }
+
+/* Split: text on columns 1-6, picture on 7-12 */
+html.cameo-home-v2 .cx-split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--cx-gap); align-items: start; }
+html.cameo-home-v2 .cx-split > :first-child { grid-column: 1 / 7; }
+html.cameo-home-v2 .cx-split > :last-child { grid-column: 7 / 13; }
+html.cameo-home-v2 .cx-split .cx-photo--tall { max-height: 620px; aspect-ratio: auto; height: 100%; min-height: 480px; }
+
+/* ---------- About ---------- */
+html.cameo-home-v2 .cx-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--cx-gap); margin: 40px 0; padding: 32px 0 0; border-top: 1px solid var(--cx-line); }
+html.cameo-home-v2 .cx-stats div { margin: 0; }
+html.cameo-home-v2 body .cx-stats dt { font-size: var(--cx-stat) !important; font-weight: 400; letter-spacing: -0.03em; line-height: 1; color: var(--cx-ink); margin-bottom: 8px; }
+html.cameo-home-v2 body .cx-stats dd { margin: 0; font-size: var(--cx-small) !important; line-height: 1.45 !important; }
+
+/* ---------- Services and project cards ---------- */
+html.cameo-home-v2 .cx-cards, html.cameo-home-v2 .cx-cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px var(--cx-gap); }
+html.cameo-home-v2 .cx-cards .cx-photo, html.cameo-home-v2 .cx-cases .cx-photo { aspect-ratio: 3 / 2; margin-bottom: 20px; }
+html.cameo-home-v2 .cx-card { display: block; color: inherit; text-decoration: none; transition: transform .25s var(--cx-ease); }
+html.cameo-home-v2 .cx-card:hover { transform: translateY(-2px); color: inherit; }
+html.cameo-home-v2 .cx-card:hover h3 { color: var(--cx-accent-text) !important; }
+html.cameo-home-v2 :is(.cx-card, .cx-case):hover .cx-photo img { transform: scale(1.03); }
+html.cameo-home-v2 body .cx-section .cx-card p, html.cameo-home-v2 body .cx-section .cx-case p:last-child { font-size: var(--cx-small) !important; line-height: 1.55 !important; margin: 0; }
+html.cameo-home-v2 body .cx-section .cx-tag { font-size: var(--cx-label) !important; font-weight: 500; color: var(--cx-accent-text) !important; margin: 0 0 6px; line-height: 1.2 !important; }
+html.cameo-home-v2 .cx-projects .cx-cases { margin-bottom: 24px; }
+html.cameo-home-v2 .cx-quotes-row { margin-top: 72px; }
+html.cameo-home-v2 .cx-quotes-row .cx-eyebrow { margin-bottom: 24px; }
+html.cameo-home-v2 .cx-dark .cx-link { color: #fff; }
+
+/* ---------- Process ---------- */
+html.cameo-home-v2 .cx-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px var(--cx-gap); }
+html.cameo-home-v2 .cx-steps li { padding: 20px 0 0; border-top: 1px solid var(--cx-line); }
+html.cameo-home-v2 .cx-steps li > span { display: block; font-size: var(--cx-label); font-weight: 500; color: var(--cx-accent-text); margin-bottom: 12px; }
+html.cameo-home-v2 body .cx-steps p { margin: 0; }
+html.cameo-home-v2 .cx-process .cx-split { margin-bottom: 0; }
+html.cameo-home-v2 .cx-process .cx-photo--tall { min-height: 0; height: auto; aspect-ratio: 3 / 2; }
+
+/* ---------- Sectors ---------- */
+html.cameo-home-v2 .cx-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--cx-gap); }
+html.cameo-home-v2 .cx-list li { padding: 24px 0; border-top: 1px solid var(--cx-line); }
+html.cameo-home-v2 body .cx-list p { margin: 0; font-size: var(--cx-small) !important; line-height: 1.55 !important; }
+
+/* ---------- Reviews ---------- */
+html.cameo-home-v2 .cx-quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--cx-gap); }
+html.cameo-home-v2 .cx-quote { margin: 0; padding: 24px 0 0; border-top: 1px solid var(--cx-line); }
+html.cameo-home-v2 body .cx-section .cx-quote p { font-size: var(--cx-lead) !important; line-height: 1.5 !important; color: var(--cx-ink) !important; margin: 0 0 32px; }
+html.cameo-home-v2 body .cx-section .cx-quote .cx-cite { margin: 0; color: var(--cx-muted) !important; font-size: var(--cx-small) !important; font-weight: 500; }
+html.cameo-home-v2 .cx-quote .cx-unused { font-size: var(--cx-small); font-weight: 500; color: var(--cx-muted); }
+
+/* ---------- FAQ ---------- */
+html.cameo-home-v2 .cx-faq .cx-split > :first-child { grid-column: 1 / 6; }
+html.cameo-home-v2 .cx-faq .cx-split > :last-child { grid-column: 7 / 13; }
+html.cameo-home-v2 .cx-faq .cx-head { margin-bottom: 40px; }
+html.cameo-home-v2 .cx-faq-list details { border-top: 1px solid var(--cx-line); }
+html.cameo-home-v2 .cx-faq-list details:last-child { border-bottom: 1px solid var(--cx-line); }
+html.cameo-home-v2 body .cx-faq-list summary {
+  list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px; align-items: center;
+  min-height: 64px; padding: 16px 0; color: var(--cx-ink) !important; font-weight: 500;
+}
+html.cameo-home-v2 .cx-faq-list summary::-webkit-details-marker { display: none; }
+html.cameo-home-v2 .cx-faq-list summary::after { content: "+"; font-size: 24px; font-weight: 300; line-height: 1; color: var(--cx-muted); transition: transform .25s var(--cx-ease); }
+html.cameo-home-v2 .cx-faq-list details[open] summary::after { transform: rotate(45deg); }
+html.cameo-home-v2 body .cx-faq-list details p { margin: 0; padding: 0 48px 24px 0; }
+
+/* ---------- Offices (legacy map layout, new type) ---------- */
+html.cameo-home-v2 .cx-locations { padding-bottom: var(--cx-padb); }
+html.cameo-home-v2 .cx-locations .cx-head { margin-bottom: 32px; }
+html.cameo-home-v2 .cx-locations .cx-loc-cta { margin-top: 20px; }
+html.cameo-home-v2 body .cx-locations .cameo-location-feature h3 { font-size: var(--cx-h3) !important; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1199.98px) {
+  html.cameo-home-v2 .cx-cards, html.cameo-home-v2 .cx-cases { gap: 40px var(--cx-gap); }
+}
+@media (max-width: 991.98px) {
+  html.cameo-home-v2 { --cx-padt: 96px; --cx-padb: 96px; }
+  html.cameo-home-v2 .cx-split > :first-child, html.cameo-home-v2 .cx-split > :last-child,
+  html.cameo-home-v2 .cx-faq .cx-split > :first-child, html.cameo-home-v2 .cx-faq .cx-split > :last-child { grid-column: 1 / -1; }
+  html.cameo-home-v2 .cx-split { gap: 40px; }
+  html.cameo-home-v2 .cx-split .cx-photo--tall { min-height: 0; max-height: none; height: auto; aspect-ratio: 4 / 3; }
+  html.cameo-home-v2 .cx-cards, html.cameo-home-v2 .cx-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.cameo-home-v2 .cx-quotes { grid-template-columns: 1fr; }
+    html.cameo-home-v2 .cx-section, html.cameo-home-v2 .cx-section.cx-h2 { min-height: 0; }
+  html.cameo-home-v2.cameo-home.cameo-skin2 .cameo-hero-slider .banner-section-one { min-height: 100svh; padding: 200px 0 72px; }
+  html.cameo-home-v2 .hero-section-one .banner-content-one { margin: 0; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 575.98px) {
+  html.cameo-home-v2 { --cx-padt: 80px; --cx-padb: 80px; --cx-gap: 12px; }
+  html.cameo-home-v2.cameo-home.cameo-skin2 .cameo-hero-slider .banner-section-one { min-height: 100svh; padding: 180px 0 56px; }
+  html.cameo-home-v2 .hero-section-one .banner-content-one { text-align: left; }
+  html.cameo-home-v2 .hero-section-one .banner-content-one h1.title { font-size: var(--cx-h1); line-height: 1.05; }
+  html.cameo-home-v2 .hero-section-one .banner-content-one .banner-btn { flex-direction: column; align-items: stretch; justify-content: flex-start; }
+  html.cameo-home-v2 .hero-section-one .banner-content-one .banner-btn a { justify-content: center; width: 100%; }
+  html.cameo-home-v2 .cx-head { margin-bottom: 40px; }
+  html.cameo-home-v2 .cx-cards, html.cameo-home-v2 .cx-cases, html.cameo-home-v2 .cx-list, html.cameo-home-v2 .cx-stats, html.cameo-home-v2 .cx-steps { grid-template-columns: 1fr; }
+  html.cameo-home-v2 .cx-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  html.cameo-home-v2 .cx-cards, html.cameo-home-v2 .cx-cases { gap: 40px; }
+  html.cameo-home-v2 .cx-section .primary-btn { width: 100%; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.cameo-home-v2 .cx-card, html.cameo-home-v2 .cx-photo img, html.cameo-home-v2 .cx-link, html.cameo-home-v2 .primary-btn { transition: none !important; }
+  html.cameo-home-v2 :is(.cx-card, .cx-case):hover .cx-photo img, html.cameo-home-v2 .cx-card:hover { transform: none; }
+}
+html.cameo-home-v2 .cx-process .cx-head { margin-bottom: 40px; }
+/* Focus never animates and never lands under the fixed header. */
+html.cameo-home-v2 :is(.cx-section, .hero-section-one) :is(a, button, summary) { scroll-margin-top: 140px; scroll-margin-bottom: 40px; }
+html.cameo-home-v2 :is(.cx-section, .hero-section-one) :is(a, button, summary):focus-visible { transition-property: transform, background-size, color; }
+@media (max-width: 991.98px) {
+  html.cameo-home-v2 .cx-split { grid-template-columns: minmax(0, 1fr); }
+  html.cameo-home-v2 .cx-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 575.98px) { html.cameo-home-v2 .cx-steps { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 991.98px) {
+  html.cameo-home-v2 .cx-locations .cameo-locations-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  html.cameo-home-v2 .cx-locations :is(.cameo-locations-map-wrap, .cameo-uae-map) { width: 100%; max-width: 100%; margin-left: 0; margin-right: 0; }
+  html.cameo-home-v2 .cameo-footer .row.g-5 { --bs-gutter-x: 24px; }
+}
+/* Two-screen sections: row 1 fills screen one, row 2 starts at the top of screen two. */
+html.cameo-home-v2 .cx-head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--cx-gap); margin-bottom: 48px; }
+html.cameo-home-v2 .cx-head-row .cx-head { margin-bottom: 0; }
+html.cameo-home-v2 .cx-also { margin-top: 64px; }
+html.cameo-home-v2 .cx-also ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--cx-gap); }
+html.cameo-home-v2 .cx-also li { padding-top: 20px; border-top: 1px solid var(--cx-line); }
+html.cameo-home-v2 body .cx-also li p { margin: 0; font-size: var(--cx-small) !important; line-height: 1.55 !important; }
+html.cameo-home-v2 .cx-also .cx-eyebrow { margin-bottom: 20px; }
+html.cameo-home-v2 .cx-quotes-row { margin-top: 64px; }
+html.cameo-home-v2 body .cx-section .cx-quote p:not(.cx-cite) { font-size: 18px !important; margin-bottom: 20px; }
+@media (min-width: 992px) {
+  html.cameo-home-v2 .cx-g2 > .cx-row { min-height: calc(100svh - var(--cx-padt) - var(--cx-padb)); box-sizing: border-box; }
+  html.cameo-home-v2 .cx-g2 > .cx-row + .cx-row { margin-top: calc(var(--cx-padt) + var(--cx-padb)); }
+}
+@media (max-width: 991.98px) {
+  html.cameo-home-v2 .cx-g2 > .cx-row + .cx-row { margin-top: 40px; }
+  html.cameo-home-v2 .cx-also ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+  html.cameo-home-v2 .cx-head-row { display: block; }
+  html.cameo-home-v2 .cx-head-row .cx-link { margin-top: 16px; }
+}
+@media (max-width: 575.98px) { html.cameo-home-v2 .cx-also ul { grid-template-columns: minmax(0, 1fr); } }
+/* FAQ: plain rows, no boxes */
+html.cameo-home-v2 .cx-faq-list details.signage-faq-item { background: none; border: 0; border-top: 1px solid var(--cx-line); border-radius: 0; margin: 0; box-shadow: none; overflow: visible; }
+html.cameo-home-v2 .cx-faq-list details.signage-faq-item:last-child { border-bottom: 1px solid var(--cx-line); }
+html.cameo-home-v2 .cx-faq-list details.signage-faq-item[open] { border-color: var(--cx-line); box-shadow: none; }
+html.cameo-home-v2 .cx-faq-list details.signage-faq-item summary::after { content: "+"; color: var(--cx-muted); }
+html.cameo-home-v2 .cx-faq-list details.signage-faq-item[open] summary::after { content: "+"; }
+html.cameo-home-v2 body .cx-faq-list details.signage-faq-item[open] summary { color: var(--cx-ink) !important; }
+html.cameo-home-v2 .cx-faq-list details.signage-faq-item summary:focus-visible { outline-offset: 2px !important; }
+
+/* Offices: map inside the content edges, text left / map right */
+html.cameo-home-v2 .cx-locations .cameo-locations-layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--cx-gap); min-height: 0; align-items: start; }
+html.cameo-home-v2 .cx-locations .cameo-locations-copy { grid-column: 1 / 6; }
+html.cameo-home-v2 .cx-locations .cameo-locations-map-wrap { grid-column: 7 / 13; position: relative; min-height: 0; height: 100%; }
+html.cameo-home-v2 .cx-locations .cameo-uae-map { position: relative; inset: auto; width: 100%; height: 100%; min-height: 560px; border-radius: var(--cx-radius); overflow: hidden; }
+html.cameo-home-v2 .cx-locations .cameo-location-feature-image { display: none; }
+html.cameo-home-v2 .cx-locations .cameo-location-feature { grid-template-columns: auto 1fr auto; }
+@media (max-width: 991.98px) {
+  html.cameo-home-v2 .cx-locations .cameo-locations-copy, html.cameo-home-v2 .cx-locations .cameo-locations-map-wrap { grid-column: 1 / -1; }
+  html.cameo-home-v2 .cx-locations .cameo-uae-map { min-height: 420px; }
+}
+html.cameo-home-v2 .cx-locations .cameo-location-feature { min-height: 0; padding: 20px 20px 20px 24px; box-shadow: none; background: var(--cx-bg); border-color: var(--cx-line); border-radius: var(--cx-radius); }
+html.cameo-home-v2 .cx-locations .cameo-location-stat { box-shadow: none; }
+html.cameo-home-v2 .cx-locations .cameo-location-feature-copy { flex: 1; }
+html.cameo-home-v2 body .cx-locations .cameo-location-feature-copy p { margin: 4px 0 0; }
+html.cameo-home-v2 .cx-locations .cameo-location-stat { min-height: 0; padding: 20px 12px; }
+html.cameo-home-v2 .cx-locations .cameo-location-stat svg { width: 32px; height: 32px; }
+
+/* Offices card: beat the skin2 30%-image grid (image is hidden here) */
+html.cameo-home-v2.cameo-home.cameo-skin2 .cx-locations .cameo-locations-copy .cameo-location-feature { grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 16px; padding: 20px 20px 20px 24px; background: var(--cx-bg); }
+html.cameo-home-v2.cameo-home.cameo-skin2 .cx-locations .cameo-locations-copy .cameo-location-feature-copy h3 { margin: 0; line-height: 1.3; }
+
+/* Keyboard focus: jump, so a Tab stop is on screen the moment it is focused */
+html.cameo-home-v2, html.cameo-home-v2 body { scroll-behavior: auto !important; }
+
+/* Map: readable labels, attribution and 44px zoom controls */
+html.cameo-home-v2 .cx-locations .leaflet-tooltip { background: var(--cx-accent-text) !important; border-color: var(--cx-accent-text) !important; color: #fff !important; }
+html.cameo-home-v2 .cx-locations .leaflet-tooltip::before { border-right-color: var(--cx-accent-text) !important; }
+html.cameo-home-v2 .cx-locations .leaflet-control-attribution { background: rgba(255,255,255,.92) !important; color: #333 !important; }
+html.cameo-home-v2 .cx-locations .leaflet-control-attribution a { color: #00507a !important; }
+html.cameo-home-v2 .cx-locations .leaflet-control-zoom a { width: 44px !important; height: 44px !important; line-height: 44px !important; font-size: 20px !important; }
+
+/* Footer: keep the row on the page's edges; phone tap targets */
+html.cameo-home-v2 .cameo-footer .row.g-5 { --bs-gutter-x: 24px; }
+@media (max-width: 991.98px) {
+  html.cameo-home-v2 .cameo-footer :is(ul li a, p a) { display: inline-flex; align-items: center; min-height: 44px; }
+  html.cameo-home-v2 .cameo-footer ul li { margin-bottom: 0; }
+}
+@media (min-width: 992px) {
+  html.cameo-home-v2 .cameo-footer .row.g-5 { margin-inline: 0; }
+  html.cameo-home-v2 .cameo-footer .row.g-5 > :first-child { padding-left: 0; }
+  html.cameo-home-v2 .cameo-footer .row.g-5 > :last-child { padding-right: 0; }
+}
