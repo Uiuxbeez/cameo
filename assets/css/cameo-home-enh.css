@@ -20,8 +20,11 @@ html.cameo-home-enh .main-wrapper h2 { font-weight: 500 !important; letter-spaci
 html.cameo-home-enh .main-wrapper :is(h3, h4, h5, h6) { font-weight: 500 !important; letter-spacing: -0.012em !important; }
 html.cameo-home-enh .main-wrapper .banner-content-one h4 { font-weight: 400 !important; }
 
-/* Figures: light numerals */
-html.cameo-home-enh .main-wrapper :is(h2, h3, h4):has(> .counter) { font-weight: 300 !important; letter-spacing: -0.04em !important; }
+/* Figures: bold numerals and medium labels, the original weights */
+html.cameo-home-enh .main-wrapper :is(h2, h3, h4):has(> .counter) { font-weight: 700 !important; letter-spacing: -0.02em !important; }
+html.cameo-home-enh .main-wrapper .stat-item-one p { font-weight: 500 !important; }
+html.cameo-home-enh .main-wrapper .stat-section .row > [class*="col-"] > .stat-item-one { height: 100%; }
+html.cameo-home-enh .main-wrapper .stat-item-one p.stat-note { font-size: 13px; font-weight: 600 !important; color: var(--primary); margin-top: 6px; line-height: 1.35; }
 html.cameo-home-enh .main-wrapper .counter { font-variant-numeric: tabular-nums; }
 
 /* Running text */

@@ -13,12 +13,12 @@ const page = JSON.parse(await readFile(input, 'utf8'));
 const section = id => { const s = page.sections.find(x => x.id === id); if (!s) throw new Error(`Missing section ${id}`); return s; };
 const edit = (id, fn) => { const s = section(id); const $ = load(s.html, null, false); fn($); s.html = $.html(); };
 
-// 1. Stats strip: founded 2022, so 4 years; the other figures match the counter block above it.
+// 1. Stats strip: founded 2022, so 4 years, with the client's note that every team member has 10+ years' experience.
 edit('index-skin2-9', $ => {
-  const stats = [['4', '', 'Years in Business'], ['500', '+', 'Projects Completed'], ['200', '+', 'Happy Clients'], ['30', '+', 'Team Members']];
+  const stats = [['4', '', 'Years in Business'], ['500', '+', 'Projects Completed'], ['200', '+', 'Happy Clients'], ['50', '+', 'Team Members']];
   const items = $('.stat-item-one');
   if (items.length !== 4) throw new Error('Expected 4 stat items');
-  items.each((i, el) => { const [n, suffix, label] = stats[i]; $(el).find('h3').html(` <span class="counter">${n}</span>${suffix}`); $(el).find('p').text(label); });
+  items.each((i, el) => { const [n, suffix, label] = stats[i]; $(el).find('h3').html(` <span class="counter">${n}</span>${suffix}`); $(el).find('p').first().text(label); $(el).find('p.stat-note').remove(); if (i === 0) $(el).append('<p class="stat-note mb-0">Every team member brings 10+ years’ experience</p>'); });
 });
 section('index-skin2-9').name = 'Key figures';
 
@@ -41,7 +41,7 @@ page.footer = fixText(page.footer);
 
 // 4. Type and motion layer.
 page.styles = [
-  ...page.styles.filter(s => !s.includes('family=Montserrat')),
+  ...page.styles.filter(s => !s.includes('family=Montserrat') && !s.includes('family=Host+Grotesk') && !s.endsWith('/cameo-home-enh.css')),
   'https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&display=swap',
   '/assets/css/cameo-home-enh.css',
 ];
