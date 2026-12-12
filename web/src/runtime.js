@@ -47,7 +47,7 @@ export function initPage(root,{preview}){
  all('#ca-enquiry').forEach(form=>{
   const note=form.querySelector('[role="status"]');on(form,'submit',async e=>{e.preventDefault();if(preview){if(note)note.textContent='Preview only. Enquiries are submitted from the published page.';return;}const button=form.querySelector('[type="submit"]');button.disabled=true;try{const data=Object.fromEntries(new FormData(form));const result=await api('/enquiries',{method:'POST',body:JSON.stringify(data)});if(note)note.textContent=result.message;form.reset();}catch(error){if(note)note.textContent=error.message;}finally{button.disabled=false;}});
  });
- if(document.documentElement.classList.contains('cameo-home-v2')&&root.querySelector('.cx-section'))import('./home-motion.js').then(m=>{if(signal.aborted)return;cleanups.push(m.initHomeMotion(root));}).catch(error=>console.warn(error.message));
+ if(document.documentElement.classList.contains('cameo-home-enh'))import('./home-motion.js').then(m=>{if(signal.aborted)return;cleanups.push(m.initHomeMotion(root));}).catch(error=>console.warn(error.message));
  if(preview)on(root,'click',e=>{const a=e.target.closest('a');if(a?.getAttribute('href')&&!a.getAttribute('href').startsWith('#'))e.preventDefault();});
  (async()=>{
   try{
