@@ -1,6 +1,6 @@
 // Home page, original layout kept: same 17 sections and markup. Applies only
 //  - content fixes the client asked for (stats strip, Vision / Mission / Core Values, "Signage"),
-//  - the type and motion layer: Host Grotesk + /assets/css/cameo-home-enh.css (html.cameo-home-enh),
+//  - the type and motion layer: Montserrat (the brand font) + /assets/css/cameo-home-enh.css (html.cameo-home-enh),
 //    with GSAP motion from web/src/home-motion.js.
 // Usage: node scripts/home-enhance.mjs <published-home.json> <out.json>
 import { readFile, writeFile } from 'node:fs/promises';
@@ -42,7 +42,7 @@ page.footer = fixText(page.footer);
 // 4. Type and motion layer.
 page.styles = [
   ...page.styles.filter(s => !s.includes('family=Montserrat') && !s.includes('family=Host+Grotesk') && !s.endsWith('/cameo-home-enh.css')),
-  'https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&display=swap',
+  'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap',
   '/assets/css/cameo-home-enh.css',
 ];
 if (!page.htmlClass.includes('cameo-home-enh')) page.htmlClass += ' cameo-home-enh';

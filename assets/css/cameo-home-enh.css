@@ -1,27 +1,27 @@
-/* Cameo Home: type layer for the original layout. Loaded only by the Home page (its CMS
+/* Cameo Home: type layer for the original layout (brand font Montserrat). Loaded only by the Home page (its CMS
    "styles" list) and scoped to html.cameo-home-enh. It changes the typeface, weights, case and
    tracking only: no sizes of boxes, spacing, grids or section order.
    Legacy style.css sets weights with high specificity, so these rules use !important. */
 
-html.cameo-home-enh { --enh-font: "Host Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; }
+html.cameo-home-enh { --enh-font: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif; } /* the brand font, as on About */
 html.cameo-home-enh body,
 html.cameo-home-enh body *:not(.ti):not([class^="ti-"]):not([class*=" ti-"]):not(.fa):not([class^="fa-"]):not([class*=" fa-"]):not(.fab):not(.fas) {
   font-family: var(--enh-font) !important;
 }
 html.cameo-home-enh body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
 
-/* Hero: lighter, sentence case, tight display tracking */
-html.cameo-home-enh .banner-content-one h1.title { font-weight: 400 !important; text-transform: none !important; letter-spacing: -0.035em !important; }
+/* Hero: sentence case at the About hero's weight (600) */
+html.cameo-home-enh .banner-content-one h1.title { font-weight: 600 !important; text-transform: none !important; letter-spacing: -0.01em !important; }
 html.cameo-home-enh .banner-content-one h1.title span { display: block; }
 html.cameo-home-enh .banner-content-one h4 { font-weight: 400 !important; letter-spacing: -0.005em !important; }
 
 /* Headings: medium weight instead of semibold/bold */
-html.cameo-home-enh .main-wrapper h2 { font-weight: 500 !important; letter-spacing: -0.025em !important; }
-html.cameo-home-enh .main-wrapper :is(h3, h4, h5, h6) { font-weight: 500 !important; letter-spacing: -0.012em !important; }
+html.cameo-home-enh .main-wrapper h2 { font-weight: 500 !important; letter-spacing: -0.01em !important; }
+html.cameo-home-enh .main-wrapper :is(h3, h4, h5, h6) { font-weight: 500 !important; letter-spacing: 0 !important; }
 html.cameo-home-enh .main-wrapper .banner-content-one h4 { font-weight: 400 !important; }
 
 /* Figures: bold numerals and medium labels, the original weights */
-html.cameo-home-enh .main-wrapper :is(h2, h3, h4):has(> .counter) { font-weight: 700 !important; letter-spacing: -0.02em !important; }
+html.cameo-home-enh .main-wrapper :is(h2, h3, h4):has(> .counter) { font-weight: 700 !important; letter-spacing: 0 !important; }
 html.cameo-home-enh .main-wrapper .stat-item-one p { font-weight: 500 !important; }
 html.cameo-home-enh .main-wrapper .stat-section .row > [class*="col-"] > .stat-item-one { height: 100%; }
 html.cameo-home-enh .main-wrapper .stat-item-one p.stat-note { font-size: 13px; font-weight: 600 !important; color: var(--primary); margin-top: 6px; line-height: 1.35; }
@@ -36,7 +36,7 @@ html.cameo-home-enh .header .main-nav .submenu a { font-weight: 400 !important; 
 html.cameo-home-enh .main-wrapper :is(.primary-btn, .secondary-btn, .btn) { font-weight: 500 !important; letter-spacing: 0 !important; }
 
 /* Footer */
-html.cameo-home-enh .cameo-footer .footer-title { font-weight: 500 !important; letter-spacing: -0.01em !important; }
+html.cameo-home-enh .cameo-footer .footer-title { font-weight: 500 !important; letter-spacing: 0 !important; }
 html.cameo-home-enh .cameo-footer :is(a, p, li) { font-weight: 400 !important; }
 
 /* Motion (web/src/home-motion.js): elements GSAP reveals start hidden only once it is running */
