@@ -27,18 +27,16 @@ const sections = [
  { id: 'index-skin2-0', name: 'Hero Banner', html: hero$.html() },
 
  { id: 'cx-about', name: 'About Cameo', html: `<section class="cx-section cx-about" id="cx-about"><div class="container">
-${head('About Cameo', 'One contractor from design drawings to handover.')}
-<div class="cx-split"><div class="cx-split-text">
-<p>Cameo Advertising is a signage design-and-build company established in 2022, with its head office in Al Qusais, Dubai, and offices in Abu Dhabi and Sharjah.</p>
-<p>Our own team handles design, material selection, fabrication, finishing and installation, so a single storefront and a multi-building rollout follow the same controlled process.</p>
-<dl class="cx-stats">
+<div class="cx-head cx-head--wide"><h2 class="cx-eyebrow cx-eyebrow-h">About Cameo</h2><p class="cx-statement" data-word-highlight>Since 2022, one <em>in-house</em> team has drawn, built and installed signage across the UAE, from a single storefront to wayfinding for whole buildings.</p></div>
+<div class="cx-about-foot"><div class="cx-about-text">
+<p>Head office in Al Qusais, Dubai, with offices in Abu Dhabi and Sharjah. Design, materials, fabrication, finishing and installation all stay with our own team.</p>
+<a href="/about-us" class="cx-link">About the company ${arrow}</a>
+</div><dl class="cx-stats">
+<div><dt>4 years</dt><dd>In business since 2022</dd></div>
 <div><dt>500+</dt><dd>Signage projects completed</dd></div>
 <div><dt>200+</dt><dd>Businesses served across the UAE</dd></div>
 <div><dt>30+</dt><dd>Fabricators, designers and installers</dd></div>
-<div><dt>100%</dt><dd>In-house design, fabrication and installation</dd></div>
-</dl>
-<a href="/about-us" class="cx-link">About the company ${arrow}</a>
-</div><figure class="cx-photo cx-photo--tall">${img('nexus-reception-lettering.jpeg', 'Illuminated Nexus Developer lettering on a reception wall', 1600, 1200)}</figure></div>
+</dl></div>
 </div></section>` },
 
  { id: 'cx-services', name: 'Services', html: `<section class="cx-section cx-h2 cx-services cx-surface" id="cx-services"><div class="container cx-g2"><div class="cx-row">
@@ -60,14 +58,14 @@ ${head('Services', 'Signage services for every part of a building.', 'Each servi
 </ul></div>
 </div></div></section>` },
 
- { id: 'cx-process', name: 'How we deliver', html: `<section class="cx-section cx-process" id="cx-process"><div class="container">
-${head('How we deliver', 'One team for the whole signage package.', 'For developers, consultants and main contractors we take the full scope, from the first site visit to the documented handover.')}
-<div class="cx-split"><ol class="cx-steps">
-<li><span>01</span><div><h3>Survey and design</h3><p>Site measurements, design drawings and material samples, prepared around your brand guidelines and site conditions.</p></div></li>
+ { id: 'cx-process', name: 'How we deliver', html: `<section class="cx-section cx-process" id="cx-process" data-chapters><div class="container">
+<div class="cx-split"><div class="cx-chapters-text">${head('How we deliver', 'One team for the whole signage package.', 'For developers, consultants and main contractors we take the full scope, from the first site visit to the documented handover.')}
+<ol class="cx-steps">
+<li class="is-active"><span>01</span><div><h3>Survey and design</h3><p>Site measurements, design drawings and material samples, prepared around your brand guidelines and site conditions.</p></div></li>
 <li><span>02</span><div><h3>Approvals and coordination</h3><p>Drawings, revisions and approvals coordinated with your team, with clear progress updates throughout production.</p></div></li>
 <li><span>03</span><div><h3>Fabrication</h3><p>Acrylic, aluminium, stainless steel, LED modules and vinyl, built and quality-checked in-house.</p></div></li>
 <li><span>04</span><div><h3>Installation and handover</h3><p>Our trained crews install, test and hand over, followed by after-service support.</p></div></li>
-</ol><figure class="cx-photo cx-photo--tall">${img('shaklan-rooftop.jpeg', 'Shaklan rooftop letters installed on a building', 1600, 1200)}</figure></div>
+</ol></div><figure class="cx-photo cx-photo--tall cx-chapter-frame">${img('aramex-exterior-signage.jpeg', 'Aramex office building with facade lettering', 1600, 1200, ' class="is-active"')}${img('mango-rooftop-signage.jpeg', 'Mango Hypermarket facade shared with neighbouring tenant signs', 1600, 1200)}${img('nexus-branded-display.jpeg', 'Finished Nexus Developer dimensional lettering', 1600, 1200)}${img('shaklan-rooftop.jpeg', 'Shaklan rooftop letters installed on a building', 1600, 1200)}</figure></div>
 </div></section>` },
 
  { id: 'cx-projects', name: 'Selected projects', html: `<section class="cx-section cx-h2 cx-projects cx-dark" id="cx-projects"><div class="container cx-g2"><div class="cx-row">
@@ -147,7 +145,7 @@ const page = cleanPage({
  ...live,
  title: 'Signage and Wayfinding Contractor in Dubai and the UAE | Cameo Advertising',
  description: 'Cameo Advertising designs, fabricates and installs commercial signage and wayfinding for developers, consultants, main contractors and brands across the UAE. 500+ projects since 2022.',
- styles: [...live.styles.filter(s => !s.includes('Montserrat') && !s.includes('wow/css')), 'https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap', '/assets/css/cameo-home-v2.css'],
+ styles: [...live.styles.filter(s => !s.includes('Montserrat') && !s.includes('wow/css')), 'https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&display=swap', '/assets/css/cameo-home-v2.css'],
  htmlClass: `${live.htmlClass} cameo-home-v2`,
  footer: foot$.html(),
  sections: sections.map(s => ({ visible: true, ...s })),

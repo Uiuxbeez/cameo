@@ -260,3 +260,66 @@ html.cameo-home-v2 .cameo-footer .row.g-5 { --bs-gutter-x: 24px; }
   html.cameo-home-v2 .cameo-footer .row.g-5 > :first-child { padding-left: 0; }
   html.cameo-home-v2 .cameo-footer .row.g-5 > :last-child { padding-right: 0; }
 }
+
+/* ---------- v2.1: lighter type ---------- */
+html.cameo-home-v2 .hero-section-one .banner-content-one h1.title { font-weight: 350 !important; letter-spacing: -0.04em; }
+html.cameo-home-v2 body .cx-section h2 { font-weight: 350 !important; }
+html.cameo-home-v2 body .cx-stats dt { font-weight: 300 !important; letter-spacing: -0.04em; }
+html.cameo-home-v2 body .cx-section h3 { font-weight: 500 !important; }
+/* Header and footer on Home: sentence case, medium weight */
+html.cameo-home-v2 .header .main-nav > li > a { text-transform: none !important; font-weight: 500 !important; font-size: 15px !important; letter-spacing: 0 !important; }
+html.cameo-home-v2 .header .main-nav .submenu a { font-weight: 400 !important; text-transform: none !important; }
+html.cameo-home-v2 .header .header-items .primary-btn { font-weight: 500 !important; text-transform: none !important; letter-spacing: 0 !important; }
+html.cameo-home-v2 body .cameo-footer .footer-title { font-weight: 500 !important; letter-spacing: -0.01em !important; text-transform: none !important; }
+html.cameo-home-v2 body .cameo-footer :is(a, p, li) { font-weight: 400 !important; }
+
+/* ---------- About: statement + facts ---------- */
+html.cameo-home-v2 .cx-head--wide { max-width: none; margin-bottom: 0; }
+html.cameo-home-v2 body .cx-section h2.cx-statement { font-size: clamp(30px, 3.5vw, 50px) !important; line-height: 1.16 !important; max-width: 30ch; }
+html.cameo-home-v2 .cx-statement em { font-style: normal; color: var(--cx-accent-text); }
+html.cameo-home-v2 .cx-about-foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--cx-gap); align-items: start; margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--cx-line); }
+html.cameo-home-v2 .cx-about-text { grid-column: 1 / 6; }
+html.cameo-home-v2 .cx-about .cx-stats { grid-column: 7 / 13; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; border: 0; }
+@media (max-width: 991.98px) {
+  html.cameo-home-v2 .cx-about-foot { grid-template-columns: minmax(0, 1fr); margin-top: 48px; gap: 40px; }
+  html.cameo-home-v2 .cx-about-text, html.cameo-home-v2 .cx-about .cx-stats { grid-column: 1 / -1; }
+  html.cameo-home-v2 .cx-about .cx-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+}
+/* Moment 1, word highlight: words rest at half ink (4.5:1) and turn to ink as they cross mid-screen */
+html.cameo-home-v2 { --cx-hl-rest: #767676; }
+html.cameo-home-v2[data-cameo-theme=dark] { --cx-hl-rest: #8c8c8c; }
+html.cameo-home-v2 .cx-statement .cx-w { transition: color .3s var(--cx-ease); }
+html.cameo-home-v2 .cx-statement.is-live .cx-w { color: var(--cx-hl-rest); }
+html.cameo-home-v2 .cx-statement.is-live .cx-w.is-on { color: var(--cx-ink); }
+html.cameo-home-v2 .cx-statement.is-live em .cx-w.is-on { color: var(--cx-accent-text); }
+
+/* ---------- Moment 2, pinned chapters (How we deliver) ---------- */
+html.cameo-home-v2 .cx-process .cx-steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+html.cameo-home-v2 .cx-process .cx-steps li { display: grid; grid-template-columns: 48px minmax(0, 1fr); padding: 20px 0; position: relative; }
+html.cameo-home-v2 .cx-process .cx-steps li > span { margin: 3px 0 0; }
+html.cameo-home-v2 .cx-process .cx-steps li::before { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 100%; background: var(--cx-accent); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--cx-ease); }
+html.cameo-home-v2 .cx-process .cx-split .cx-photo--tall { aspect-ratio: 4 / 3; }
+html.cameo-home-v2 .cx-chapter-frame { position: relative; }
+html.cameo-home-v2 .cx-chapter-frame img { width: 100%; height: 100%; object-fit: cover; }
+html.cameo-home-v2 .cx-chapter-frame img:not(:first-child) { display: none; }
+/* live (desktop, motion allowed): steps open one at a time, the frame crossfades */
+html.cameo-home-v2 .cx-process.is-live .cx-chapter-frame img { display: block; position: absolute; inset: 0; opacity: 0; transition: opacity .6s var(--cx-ease), transform 1.2s var(--cx-ease); transform: scale(1.04); }
+html.cameo-home-v2 .cx-process.is-live .cx-chapter-frame img.is-active { opacity: 1; transform: none; }
+html.cameo-home-v2 .cx-process.is-live .cx-steps li h3 { color: var(--cx-muted); transition: color .3s; }
+html.cameo-home-v2 .cx-process.is-live .cx-steps li.is-active h3 { color: var(--cx-ink); }
+html.cameo-home-v2 .cx-process.is-live .cx-steps li.is-active::before { transform: scaleX(1); }
+html.cameo-home-v2 body .cx-process.is-live .cx-steps li p { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .45s var(--cx-ease), opacity .3s; }
+html.cameo-home-v2 body .cx-process.is-live .cx-steps li.is-active p { max-height: 140px; opacity: 1; }
+html.cameo-home-v2 .cx-locations .leaflet-tooltip-left::before { border-left-color: var(--cx-accent-text) !important; border-right-color: transparent !important; }
+html.cameo-home-v2 .cx-process .cx-chapters-text .cx-head { margin-bottom: 32px; }
+html.cameo-home-v2 .cx-process .cx-split { align-items: stretch; }
+@media (min-width: 992px) {
+  html.cameo-home-v2 .cx-process .cx-split .cx-chapter-frame { aspect-ratio: auto; height: auto; min-height: 0; max-height: none; }
+}
+html.cameo-home-v2 body .cx-process.is-live .cx-steps li.is-active p { min-height: 52px; }
+html.cameo-home-v2 .header .main-nav > li > a { font-weight: 400 !important; }
+html.cameo-home-v2 body .cx-section h2.cx-statement { font-size: clamp(30px, 3.9vw, 56px) !important; max-width: 29ch; }
+html.cameo-home-v2 .cx-about-foot { margin-top: 88px; }
+/* About: the label is the section's h2; the statement is a large paragraph */
+html.cameo-home-v2 body .cx-section h2.cx-eyebrow-h { font-size: var(--cx-label) !important; font-weight: 500 !important; letter-spacing: 0 !important; line-height: 1.2 !important; color: var(--cx-accent-text) !important; margin: 0 0 16px !important; }
+html.cameo-home-v2 body .cx-section p.cx-statement { font-size: clamp(30px, 3.9vw, 56px) !important; font-weight: 350; line-height: 1.16 !important; letter-spacing: -0.03em !important; color: var(--cx-ink) !important; max-width: 29ch; margin: 0; }
