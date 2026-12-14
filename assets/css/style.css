@@ -23700,6 +23700,155 @@ html:where(.cameo-home)[data-cameo-theme=dark] .form-control {
   border-color: #555;
 }
 
+html.cameo-home-enh {
+  --enh-font: Montserrat, system-ui, -apple-system, Segoe UI, sans-serif;
+}
+html.cameo-home-enh body,
+html.cameo-home-enh body *:not(.ti):not([class^=ti-]):not([class*=" ti-"]):not(.fa):not([class^=fa-]):not([class*=" fa-"]):not(.fab):not(.fas) {
+  font-family: var(--enh-font) !important;
+}
+html.cameo-home-enh body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+html.cameo-home-enh .banner-content-one h1.title {
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: -0.01em !important;
+}
+html.cameo-home-enh .banner-content-one h1.title span {
+  display: block;
+}
+html.cameo-home-enh .banner-content-one h4 {
+  font-weight: 400 !important;
+  letter-spacing: -0.005em !important;
+}
+html.cameo-home-enh .main-wrapper h2 {
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+}
+html.cameo-home-enh .main-wrapper :is(h3, h4, h5, h6) {
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+}
+html.cameo-home-enh .main-wrapper .banner-content-one h4 {
+  font-weight: 400 !important;
+}
+html.cameo-home-enh .main-wrapper :is(h2, h3, h4):has(> .counter) {
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+}
+html.cameo-home-enh .main-wrapper .counter {
+  font-variant-numeric: tabular-nums;
+}
+html.cameo-home-enh .main-wrapper .stat-item-one p {
+  font-weight: 500 !important;
+}
+html.cameo-home-enh .main-wrapper .stat-section .row > [class*=col-] > .stat-item-one {
+  height: 100%;
+}
+html.cameo-home-enh .main-wrapper .stat-item-one p.stat-note {
+  font-size: 13px;
+  font-weight: 600 !important;
+  color: var(--primary);
+  margin-top: 6px;
+  line-height: 1.35;
+}
+html.cameo-home-enh .main-wrapper :is(p, li) {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+html.cameo-home-enh .main-wrapper :is(.primary-btn, .secondary-btn, .btn) {
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+}
+html.cameo-home-enh .header .main-nav > li > a {
+  text-transform: none !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+}
+html.cameo-home-enh .header .main-nav .submenu a {
+  font-weight: 400 !important;
+}
+html.cameo-home-enh .cameo-footer .footer-title {
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+}
+html.cameo-home-enh .cameo-footer :is(a, p, li) {
+  font-weight: 400 !important;
+}
+html.cameo-home-enh .wellness-section .service-categories-overlay img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+html.cameo-home-enh.enh-motion .enh-reveal {
+  will-change: transform, opacity;
+}
+
+html.cameo-services .cs-gallery-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: end;
+  margin-bottom: 40px;
+}
+html.cameo-services .cs-gallery-head h2,
+html.cameo-services .cs-gallery-head p {
+  margin-bottom: 0;
+}
+html.cameo-services .cs-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+html.cameo-services .cs-gallery-grid a {
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+  aspect-ratio: 4/3;
+  background: #f1f1f1;
+}
+html.cameo-services .cs-gallery-grid a:focus-visible {
+  outline: 2px solid #ed1825;
+  outline-offset: 3px;
+}
+html.cameo-services .cs-gallery-grid a:hover img {
+  transform: scale(1.03);
+}
+html.cameo-services .cs-gallery-grid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+@media (max-width: 991.98px) {
+  html.cameo-services .cs-gallery-head {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  html.cameo-services .cs-gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 575.98px) {
+  html.cameo-services .cs-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.cameo-services .cs-gallery-grid img {
+    transition: none;
+  }
+}
+
 html.cameo-about {
   --ca-paper: #fff;
   --ca-soft: #f5f5f3;

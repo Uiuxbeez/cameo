@@ -1,0 +1,76 @@
+// Service pages: photo gallery section (.cs-gallery), first used on Vehicle Branding
+// (scripts/vehicle-branding-gallery.mjs). Thumbnails in a 4:3 grid, full photo in GLightbox.
+
+html.cameo-services {
+  .cs-gallery-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: end;
+    margin-bottom: 40px;
+
+    h2,
+    p {
+      margin-bottom: 0;
+    }
+  }
+
+  .cs-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    a {
+      display: block;
+      overflow: hidden;
+      border-radius: 6px;
+      aspect-ratio: 4 / 3;
+      background: #f1f1f1;
+
+      &:focus-visible {
+        outline: 2px solid #ed1825;
+        outline-offset: 3px;
+      }
+
+      &:hover img {
+        transform: scale(1.03);
+      }
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+  }
+
+  @media (max-width: 991.98px) {
+    .cs-gallery-head {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .cs-gallery-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .cs-gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cs-gallery-grid img {
+      transition: none;
+    }
+  }
+}
