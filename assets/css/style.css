@@ -23787,103 +23787,82 @@ html.cameo-home-enh.enh-motion .enh-reveal {
   will-change: transform, opacity;
 }
 
-html.cameo-home .advertising-video {
-  transition: min-height 0.5s ease;
+html.cameo-home .about-video {
+  position: relative;
+  height: 100%;
+  min-height: 420px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #111 url("../img/cameo/video/grand-mall-al-quoz-poster.jpg") center/cover;
 }
-html.cameo-home .advertising-video .video-background video {
+html.cameo-home .about-video video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-html.cameo-home .advertising-video::before {
-  transition: opacity 0.5s ease;
+html.cameo-home .about-video::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 120px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent);
+  pointer-events: none;
 }
-html.cameo-home .advertising-video .container {
-  transition: opacity 0.4s ease, transform 0.4s ease;
-}
-html.cameo-home .advertising-video .adv-video-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 36px;
-}
-html.cameo-home .advertising-video .adv-video-actions .primary-btn {
-  border: 0;
-  cursor: pointer;
-}
-html.cameo-home .advertising-video .adv-video-place {
-  margin: 18px 0 0;
-  text-align: center;
+html.cameo-home .about-video .about-video-tag {
+  position: absolute;
+  left: 20px;
+  bottom: 22px;
+  z-index: 1;
+  color: #fff;
   font-size: 14px;
-  letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.78);
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
-html.cameo-home .advertising-video .adv-video-toggle,
-html.cameo-home .advertising-video .adv-video-close {
+html.cameo-home .about-video .about-video-controls {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  z-index: 1;
+  display: flex;
+  gap: 10px;
+}
+html.cameo-home .about-video .about-video-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.75);
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(0, 0, 0, 0.35);
   color: #fff;
-  font-size: 20px;
+  font-size: 19px;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
-html.cameo-home .advertising-video .adv-video-toggle:hover,
-html.cameo-home .advertising-video .adv-video-close:hover {
+html.cameo-home .about-video .about-video-btn:hover, html.cameo-home .about-video .about-video-btn[aria-pressed=true][data-video-sound] {
   background: #fff;
   color: #111;
 }
-html.cameo-home .advertising-video .adv-video-toggle:active,
-html.cameo-home .advertising-video .adv-video-close:active {
+html.cameo-home .about-video .about-video-btn:active {
   transform: scale(0.94);
 }
-html.cameo-home .advertising-video .adv-video-toggle:focus-visible,
-html.cameo-home .advertising-video .adv-video-close:focus-visible {
+html.cameo-home .about-video .about-video-btn:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
 }
-html.cameo-home .advertising-video .adv-video-close {
-  display: none;
-  position: absolute;
-  top: 24px;
-  right: 24px;
-  z-index: 2;
-}
-html.cameo-home .advertising-video.is-watching {
-  min-height: min(56.25vw, 88vh);
-}
-html.cameo-home .advertising-video.is-watching::before {
-  opacity: 0;
-}
-html.cameo-home .advertising-video.is-watching .container {
-  opacity: 0;
-  transform: translateY(12px);
-  pointer-events: none;
-}
-html.cameo-home .advertising-video.is-watching .adv-video-close {
-  display: inline-flex;
-}
-@media (max-width: 767.98px) {
-  html.cameo-home .advertising-video.is-watching {
-    background: #000;
-  }
-  html.cameo-home .advertising-video.is-watching .video-background video {
-    object-fit: contain;
+@media (max-width: 991.98px) {
+  html.cameo-home .about-video {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4/3;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html.cameo-home .advertising-video, html.cameo-home .advertising-video::before,
-  html.cameo-home .advertising-video .container {
+  html.cameo-home .about-video .about-video-btn {
     transition: none;
   }
 }

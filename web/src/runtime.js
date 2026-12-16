@@ -44,17 +44,17 @@ export function initPage(root,{preview}){
  const template=root.querySelector('#project-cards'),results=root.querySelector('#project-results'),more=root.querySelector('#load-projects');let lightbox;
  if(template&&results&&more){const cards=Array.from(template.content.children);let matching=cards,shown=0;const render=()=>{const batch=matching.slice(shown,shown+6);results.append(...batch.map(c=>c.cloneNode(true)));shown+=batch.length;more.hidden=shown>=matching.length;root.querySelector('.ca-project-status').textContent=`Showing ${shown} of ${matching.length} projects`;lightbox?.reload();};
  all('.ca-project-filters [data-filter]').forEach(button=>on(button,'click',()=>{all('.ca-project-filters [data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));matching=cards.filter(c=>button.dataset.filter==='All'||c.dataset.category===button.dataset.filter);shown=0;results.replaceChildren();render();}));on(more,'click',render);render();let lastY=window.scrollY;on(window,'scroll',()=>{const down=window.scrollY>lastY;lastY=window.scrollY;if(down&&!more.hidden&&results.getBoundingClientRect().bottom<innerHeight+100)render();});}
- // Background video bands (Home, "New Waves Of Advertising"): a muted loop that plays only while on screen.
- // [data-video-toggle] pauses it; [data-video-watch] plays it from the start with sound until it ends or is closed.
+ // Looping project videos (Home About card): play only while on screen, start muted. In the video's
+ // [data-video-scope]: [data-video-toggle] pauses and plays, [data-video-sound] turns the sound on and off.
  all('video[data-bg-video]').forEach(video=>{
-  const section=video.closest('section'),toggle=section.querySelector('[data-video-toggle]'),watch=section.querySelector('[data-video-watch]'),close=section.querySelector('[data-video-close]'),content=section.querySelector('.container');
-  let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,visible=false,watching=false;
-  const sync=()=>{if(watching)return;video.muted=true;video.loop=true;if(visible&&!paused)video.play().catch(()=>{});else video.pause();if(toggle){toggle.setAttribute('aria-label',`${paused?'Play':'Pause'} background video`);toggle.setAttribute('aria-pressed',String(paused));toggle.innerHTML=`<i class="ti ti-player-${paused?'play':'pause'}" aria-hidden="true"></i>`;}};
-  const stop=()=>{if(!watching)return;const refocus=section.contains(document.activeElement);watching=false;section.classList.remove('is-watching');if(content)content.inert=false;sync();if(refocus)watch?.focus({preventScroll:true});};
-  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(!visible)stop();sync();},{threshold:0.25});observer.observe(section);cleanups.push(()=>observer.disconnect());
+  const scope=video.closest('[data-video-scope]')||video.parentElement,toggle=scope.querySelector('[data-video-toggle]'),sound=scope.querySelector('[data-video-sound]');
+  let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,visible=false,muted=true;
+  const sync=()=>{video.muted=muted;video.loop=true;if(visible&&!paused)video.play().catch(()=>{if(!muted){muted=true;sync();}});else video.pause();
+   if(toggle){toggle.setAttribute('aria-label',`${paused?'Play':'Pause'} video`);toggle.setAttribute('aria-pressed',String(paused));toggle.innerHTML=`<i class="ti ti-player-${paused?'play':'pause'}" aria-hidden="true"></i>`;}
+   if(sound){sound.setAttribute('aria-label',`Turn sound ${muted?'on':'off'}`);sound.setAttribute('aria-pressed',String(!muted));sound.innerHTML=`<i class="ti ti-volume${muted?'-off':''}" aria-hidden="true"></i>`;}};
+  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();},{threshold:0.25});observer.observe(scope);cleanups.push(()=>observer.disconnect());
   on(toggle,'click',()=>{paused=!paused;sync();});
-  on(watch,'click',()=>{watching=true;section.classList.add('is-watching');if(content)content.inert=true;video.loop=false;video.muted=false;video.currentTime=0;video.play().catch(()=>{video.muted=true;video.play().catch(()=>{});});close?.focus({preventScroll:true});});
-  on(close,'click',stop);on(video,'ended',stop);on(document,'keydown',e=>{if(e.key==='Escape')stop();});
+  on(sound,'click',()=>{muted=!muted;if(!muted)paused=false;sync();});
   sync();
  });
  // Service photo galleries (scripts/service-gallery.mjs): filter chips by group, and past data-initial photos a
