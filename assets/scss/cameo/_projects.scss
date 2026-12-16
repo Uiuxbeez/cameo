@@ -8,6 +8,9 @@ html.cameo-projects {
   .ca-project-filters { --s2-muted: var(--ca-muted); flex-wrap: wrap; gap: 10px; margin: 30px 0 18px; }
   .ca-project-filters button { font-size: 14px; font-weight: 500; }
   .ca-project-filters button:focus-visible { outline: 2px solid #eb2428; outline-offset: 3px; }
+  // Photo count in each filter (scripts/projects-gallery.mjs)
+  .ca-filter-count { margin-left: 4px; font-size: 12px; font-weight: 600; opacity: 0.6; }
+  .ca-project-filters button[aria-pressed="true"] .ca-filter-count { opacity: 0.85; }
   .ca-project-status { text-align: center; font-size: 14px; margin: 28px 0 0; }
   .ca-project-more { text-align: center; margin-top: 36px; }
   .ca-project-more [hidden] { display: none !important; }

@@ -235,3 +235,9 @@ html:where(.cameo-home)[data-cameo-theme=dark] .dropdown-menu,
 html:where(.cameo-home)[data-cameo-theme=dark] .stat-item-one,
 html:where(.cameo-home)[data-cameo-theme=dark] .testimonial-section-seven .testimonial-item{background-color:#222;border-color:#444}
 html:where(.cameo-home)[data-cameo-theme=dark] .form-control{background:#222;border-color:#555}
+
+// Head Office card: the office photos (picked per visit) keep the Cameo sign in the frame when it is cropped
+// to a wide strip on phones.
+:where(html.cameo-home) .cameo-location-feature-image img[data-random-src] {
+  object-position: 50% 25%;
+}

@@ -158,3 +158,14 @@ html.cameo-services {
     }
   }
 }
+
+// Service intro photo that is a cut-out of a whole vehicle (Vehicle branding: the Aramex van): show all of it
+// on its grey ground instead of cropping it to fill the frame. The frame takes the photo's own 16:10 shape, so
+// the van fills it at every width. Two classes, to win over cameo-services.css (.cs-image img: fixed height, cover).
+// Markup: scripts/unique-page-images.mjs.
+html.cameo-services .cs-image.cs-image-cutout img {
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: #f2f3f5;
+}

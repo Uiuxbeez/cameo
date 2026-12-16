@@ -23700,6 +23700,10 @@ html:where(.cameo-home)[data-cameo-theme=dark] .form-control {
   border-color: #555;
 }
 
+:where(html.cameo-home) .cameo-location-feature-image img[data-random-src] {
+  object-position: 50% 25%;
+}
+
 html.cameo-home-enh {
   --enh-font: Montserrat, system-ui, -apple-system, Segoe UI, sans-serif;
 }
@@ -23867,6 +23871,26 @@ html.cameo-home .about-video .about-video-btn:focus-visible {
   }
 }
 
+html.cameo-home .gslide-inline:has(.cameo-film-pop) {
+  height: auto !important;
+  background: transparent;
+}
+html.cameo-home .gslide-inline:has(.cameo-film-pop) .ginlined-content {
+  padding: 0;
+  overflow: hidden;
+}
+
+html.cameo-home .cameo-film-pop video {
+  display: block;
+  width: 100%;
+  max-height: 80vh;
+  background: #000;
+}
+
+html.cameo-home .cameo-film-store {
+  display: none;
+}
+
 html.cameo-services .cs-gallery-head {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -23996,6 +24020,13 @@ html.cameo-services .cs-gallery-grid img {
   html.cameo-services .cs-gallery-filters button {
     transition: none;
   }
+}
+
+html.cameo-services .cs-image.cs-image-cutout img {
+  height: auto;
+  aspect-ratio: 16/10;
+  object-fit: contain;
+  background: #f2f3f5;
 }
 
 html.cameo-about {
@@ -24588,6 +24619,15 @@ html.cameo-projects .ca-project-filters button {
 html.cameo-projects .ca-project-filters button:focus-visible {
   outline: 2px solid #eb2428;
   outline-offset: 3px;
+}
+html.cameo-projects .ca-filter-count {
+  margin-left: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.6;
+}
+html.cameo-projects .ca-project-filters button[aria-pressed=true] .ca-filter-count {
+  opacity: 0.85;
 }
 html.cameo-projects .ca-project-status {
   text-align: center;
