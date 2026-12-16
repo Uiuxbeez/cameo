@@ -21,10 +21,12 @@ export function initPage(root,{preview}){
  const slides=all('.cameo-hero-slider > .tab-content > .tab-pane');
  const fill=root.querySelector('.cameo-hero-progress > span');
  if(slides.length>1 && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  // Each slide shows for HOLD ms while the top line fills (halved from 6 s at the client's request, Dec 2026)
+  const HOLD=3000;
   let active=Math.max(0,slides.findIndex(s=>s.classList.contains('active'))),elapsed=0,previous=null,frame;
   const tick=time=>{if(previous!==null)elapsed+=time-previous;previous=time;
-   if(elapsed>6000 && (!fill||fill.style.transform==='scaleX(1)')){slides[active].classList.remove('active','show');active=(active+1)%slides.length;slides[active].classList.add('active','show');elapsed=0;}
-   if(fill)fill.style.transform='scaleX('+Math.min(elapsed/6000,1)+')';frame=requestAnimationFrame(tick);
+   if(elapsed>HOLD && (!fill||fill.style.transform==='scaleX(1)')){slides[active].classList.remove('active','show');active=(active+1)%slides.length;slides[active].classList.add('active','show');elapsed=0;}
+   if(fill)fill.style.transform='scaleX('+Math.min(elapsed/HOLD,1)+')';frame=requestAnimationFrame(tick);
   };
   on(document,'visibilitychange',()=>{previous=null;});frame=requestAnimationFrame(tick);cleanups.push(()=>cancelAnimationFrame(frame));
  }
