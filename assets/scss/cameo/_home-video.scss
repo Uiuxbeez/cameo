@@ -1,0 +1,122 @@
+// Home: the "New Waves Of Advertising" band plays Cameo's own project film (Grand Mall, Al Quoz)
+// in place of the YouTube clip (which the site's CSP blocked). A muted loop runs behind the text
+// while the band is on screen; "Watch the project" fades the text and shade away and plays the
+// film from the start with sound. Markup: scripts/home-video.mjs. Behaviour: web/src/runtime.js
+// ([data-bg-video]).
+
+html.cameo-home .advertising-video {
+  transition: min-height 0.5s ease;
+
+  .video-background video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &::before {
+    transition: opacity 0.5s ease;
+  }
+
+  .container {
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  .adv-video-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 36px;
+
+    .primary-btn {
+      border: 0;
+      cursor: pointer;
+    }
+  }
+
+  .adv-video-place {
+    margin: 18px 0 0;
+    text-align: center;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .adv-video-toggle,
+  .adv-video-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.25);
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+
+    &:hover {
+      background: #fff;
+      color: #111;
+    }
+
+    &:active {
+      transform: scale(0.94);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+  }
+
+  .adv-video-close {
+    display: none;
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    z-index: 2;
+  }
+
+  // Watching: the film at full strength, the section opened up to the film's shape
+  &.is-watching {
+    min-height: min(56.25vw, 88vh);
+
+    &::before {
+      opacity: 0;
+    }
+
+    .container {
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none; // runtime.js also makes it inert
+    }
+
+    .adv-video-close {
+      display: inline-flex;
+    }
+
+    // Phones: the band is taller than the film, so show the whole frame on black, not a cropped slice
+    @media (max-width: 767.98px) {
+      background: #000;
+
+      .video-background video {
+        object-fit: contain;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &::before,
+    .container {
+      transition: none;
+    }
+  }
+}

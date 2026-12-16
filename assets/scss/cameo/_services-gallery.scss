@@ -1,5 +1,5 @@
-// Service pages: photo gallery section (.cs-gallery), first used on Vehicle Branding
-// (scripts/vehicle-branding-gallery.mjs). Thumbnails in a 4:3 grid, full photo in GLightbox.
+// Service pages: photo gallery section (.cs-gallery), from scripts/service-gallery.mjs. Thumbnails in a 4:3 grid,
+// full photo in GLightbox; optional filter chips and a "Show all" button (behaviour in web/src/runtime.js).
 
 html.cameo-services {
   .cs-gallery-head {
@@ -15,6 +15,74 @@ html.cameo-services {
     }
   }
 
+  // Filter chips (galleries whose photos have groups)
+  .cs-gallery-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: -12px 0 28px;
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border: 1px solid #d9d9d9;
+      border-radius: 999px;
+      background: #fff;
+      color: #222;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+
+      span {
+        font-size: 12px;
+        color: #777;
+        transition: color 0.2s ease;
+      }
+
+      &:hover {
+        border-color: #ed1825;
+      }
+
+      &:active {
+        transform: scale(0.97);
+      }
+
+      &:focus-visible {
+        outline: 2px solid #ed1825;
+        outline-offset: 2px;
+      }
+
+      &[aria-pressed="true"] {
+        border-color: #ed1825;
+        background: #ed1825;
+        color: #fff;
+
+        span {
+          color: rgba(255, 255, 255, 0.85);
+        }
+      }
+    }
+  }
+
+  .cs-gallery-more-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+  }
+
+  .cs-gallery-more {
+    border: 0;
+    cursor: pointer;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
   .cs-gallery-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -22,6 +90,10 @@ html.cameo-services {
     list-style: none;
     margin: 0;
     padding: 0;
+
+    > li[hidden] {
+      display: none;
+    }
 
     a {
       display: block;
@@ -68,8 +140,20 @@ html.cameo-services {
     }
   }
 
+  @media (max-width: 575.98px) {
+    .cs-gallery-filters {
+      margin-top: 0;
+
+      button {
+        padding: 8px 14px;
+        font-size: 13px;
+      }
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .cs-gallery-grid img {
+    .cs-gallery-grid img,
+    .cs-gallery-filters button {
       transition: none;
     }
   }

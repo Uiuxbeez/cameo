@@ -44,6 +44,29 @@ export function initPage(root,{preview}){
  const template=root.querySelector('#project-cards'),results=root.querySelector('#project-results'),more=root.querySelector('#load-projects');let lightbox;
  if(template&&results&&more){const cards=Array.from(template.content.children);let matching=cards,shown=0;const render=()=>{const batch=matching.slice(shown,shown+6);results.append(...batch.map(c=>c.cloneNode(true)));shown+=batch.length;more.hidden=shown>=matching.length;root.querySelector('.ca-project-status').textContent=`Showing ${shown} of ${matching.length} projects`;lightbox?.reload();};
  all('.ca-project-filters [data-filter]').forEach(button=>on(button,'click',()=>{all('.ca-project-filters [data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));matching=cards.filter(c=>button.dataset.filter==='All'||c.dataset.category===button.dataset.filter);shown=0;results.replaceChildren();render();}));on(more,'click',render);render();let lastY=window.scrollY;on(window,'scroll',()=>{const down=window.scrollY>lastY;lastY=window.scrollY;if(down&&!more.hidden&&results.getBoundingClientRect().bottom<innerHeight+100)render();});}
+ // Background video bands (Home, "New Waves Of Advertising"): a muted loop that plays only while on screen.
+ // [data-video-toggle] pauses it; [data-video-watch] plays it from the start with sound until it ends or is closed.
+ all('video[data-bg-video]').forEach(video=>{
+  const section=video.closest('section'),toggle=section.querySelector('[data-video-toggle]'),watch=section.querySelector('[data-video-watch]'),close=section.querySelector('[data-video-close]'),content=section.querySelector('.container');
+  let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,visible=false,watching=false;
+  const sync=()=>{if(watching)return;video.muted=true;video.loop=true;if(visible&&!paused)video.play().catch(()=>{});else video.pause();if(toggle){toggle.setAttribute('aria-label',`${paused?'Play':'Pause'} background video`);toggle.setAttribute('aria-pressed',String(paused));toggle.innerHTML=`<i class="ti ti-player-${paused?'play':'pause'}" aria-hidden="true"></i>`;}};
+  const stop=()=>{if(!watching)return;const refocus=section.contains(document.activeElement);watching=false;section.classList.remove('is-watching');if(content)content.inert=false;sync();if(refocus)watch?.focus({preventScroll:true});};
+  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(!visible)stop();sync();},{threshold:0.25});observer.observe(section);cleanups.push(()=>observer.disconnect());
+  on(toggle,'click',()=>{paused=!paused;sync();});
+  on(watch,'click',()=>{watching=true;section.classList.add('is-watching');if(content)content.inert=true;video.loop=false;video.muted=false;video.currentTime=0;video.play().catch(()=>{video.muted=true;video.play().catch(()=>{});});close?.focus({preventScroll:true});});
+  on(close,'click',stop);on(video,'ended',stop);on(document,'keydown',e=>{if(e.key==='Escape')stop();});
+  sync();
+ });
+ // Service photo galleries (scripts/service-gallery.mjs): filter chips by group, and past data-initial photos a
+ // "Show all" button. Hidden photos also leave the lightbox, so it steps through only what is shown.
+ all('.cs-gallery').forEach(gallery=>{
+  const grid=gallery.querySelector('.cs-gallery-grid'),items=Array.from(grid?.children||[]),chips=Array.from(gallery.querySelectorAll('[data-gallery-filter]')),showAll=gallery.querySelector('[data-gallery-more]'),limit=Number(grid?.dataset.initial)||0;
+  let filter='all',open=!limit;
+  const render=()=>{let shown=0,total=0,firstNew=null;items.forEach(li=>{const match=filter==='all'||li.dataset.group===filter;if(match)total++;const show=match&&(open||shown<limit);if(show){shown++;if(li.hidden&&!firstNew)firstNew=li;}li.hidden=!show;li.querySelector('a')?.classList.toggle('image-popup',show);});if(showAll){showAll.hidden=open||total<=limit;showAll.textContent=`Show all ${total} photos`;}lightbox?.reload();return firstNew;};
+  chips.forEach(chip=>on(chip,'click',()=>{filter=chip.dataset.galleryFilter;chips.forEach(c=>c.setAttribute('aria-pressed',String(c===chip)));render();}));
+  on(showAll,'click',()=>{open=true;render()?.querySelector('a')?.focus();});
+  render();
+ });
  all('#ca-enquiry').forEach(form=>{
   const note=form.querySelector('[role="status"]');on(form,'submit',async e=>{e.preventDefault();if(preview){if(note)note.textContent='Preview only. Enquiries are submitted from the published page.';return;}const button=form.querySelector('[type="submit"]');button.disabled=true;try{const data=Object.fromEntries(new FormData(form));const result=await api('/enquiries',{method:'POST',body:JSON.stringify(data)});if(note)note.textContent=result.message;form.reset();}catch(error){if(note)note.textContent=error.message;}finally{button.disabled=false;}});
  });
