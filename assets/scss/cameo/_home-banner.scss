@@ -157,3 +157,32 @@ html.cameo-home.cameo-skin2 .cameo-hero-slider {
 :where(html.cameo-home) .hero-section-one .banner-data-one{ flex-direction: column; gap: 16px; }
 :where(html.cameo-home) .hero-section-one .banner-text-one{ width: 100%; }
 }
+
+// Hero banner photos (assets/img/cameo/hero/, scripts/home-hero-slides.mjs): wide images with the dark fade
+// behind the headline already in them. Keep the sign on the right in view at every width, and lighten the
+// page's own overlay on wide screens, where the image's fade already sits behind the text. Phones keep a
+// shade because the headline is over the photo there.
+html.cameo-home .hero-section-one > .tab-content > .tab-pane > img[src*="/img/cameo/hero/"] {
+    object-position: 78% 50%;
+}
+
+html.cameo-home .hero-section-one > .tab-content:has(> .tab-pane.active > img[src*="/img/cameo/hero/"])::after {
+    // Dark on the left for photos whose building reaches behind the headline (Al Madina)
+    background: linear-gradient(90deg, rgba(0, 0, 0, .78) 0%, rgba(0, 0, 0, .6) 32%, rgba(0, 0, 0, .15) 55%, rgba(0, 0, 0, 0) 68%);
+
+    @media (max-width: 991.98px) {
+        background: rgba(0, 0, 0, .64);
+    }
+}
+
+// Al Madina at night: its building starts further left and is brighter than the other banners, so it sits as far
+// right as it goes and gets a deeper shade behind the headline on wide screens.
+html.cameo-home .hero-section-one > .tab-content > .tab-pane > img[src$="/hero/al-madina-hypermarket-night.jpg"] {
+    object-position: 100% 50%;
+}
+
+@media (min-width: 992px) {
+    html.cameo-home .hero-section-one > .tab-content:has(> .tab-pane.active > img[src$="/hero/al-madina-hypermarket-night.jpg"])::after {
+        background: linear-gradient(90deg, rgba(0, 0, 0, .9) 0%, rgba(0, 0, 0, .82) 36%, rgba(0, 0, 0, .3) 56%, rgba(0, 0, 0, 0) 70%);
+    }
+}

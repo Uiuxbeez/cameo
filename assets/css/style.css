@@ -22603,6 +22603,28 @@ html.cameo-home.cameo-skin2 .cameo-hero-slider .cameo-hero-progress > span {
     width: 100%;
   }
 }
+html.cameo-home .hero-section-one > .tab-content > .tab-pane > img[src*="/img/cameo/hero/"] {
+  object-position: 78% 50%;
+}
+
+html.cameo-home .hero-section-one > .tab-content:has(> .tab-pane.active > img[src*="/img/cameo/hero/"])::after {
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.6) 32%, rgba(0, 0, 0, 0.15) 55%, rgba(0, 0, 0, 0) 68%);
+}
+@media (max-width: 991.98px) {
+  html.cameo-home .hero-section-one > .tab-content:has(> .tab-pane.active > img[src*="/img/cameo/hero/"])::after {
+    background: rgba(0, 0, 0, 0.64);
+  }
+}
+
+html.cameo-home .hero-section-one > .tab-content > .tab-pane > img[src$="/hero/al-madina-hypermarket-night.jpg"] {
+  object-position: 100% 50%;
+}
+
+@media (min-width: 992px) {
+  html.cameo-home .hero-section-one > .tab-content:has(> .tab-pane.active > img[src$="/hero/al-madina-hypermarket-night.jpg"])::after {
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.82) 36%, rgba(0, 0, 0, 0.3) 56%, rgba(0, 0, 0, 0) 70%);
+  }
+}
 :where(html.cameo-home) .cameo-locations {
   padding: 64px 0;
   background: #111;
