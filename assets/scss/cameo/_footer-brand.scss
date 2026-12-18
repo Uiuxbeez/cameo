@@ -1,0 +1,44 @@
+// Footer on every page (client, 18 Dec 2026): the artwork of the company profile's cover (the red-tinted Dubai
+// skyline crossed by the slate diagonal band, cropped without its logo and contact line) under a dark veil so the
+// white text reads, with the CAMEO ADVERTISING logo set very large along the bottom at low opacity, behind the
+// copyright line. Decoration only: no markup change, nothing read out by screen readers.
+
+:where(html.cameo-skin2) .cameo-footer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-bottom: clamp(70px, 13vw, 190px); // room for the logo below the copyright line
+  background-color: #2a0d0f;
+  background-image:
+    linear-gradient(180deg, rgba(8, 8, 10, .42), rgba(8, 8, 10, .62)),
+    url('../img/cameo/footer/footer-cover.jpg');
+  background-position: center, 50% 40%;
+  background-size: cover, cover;
+  background-repeat: no-repeat;
+
+  // The logo (the same artwork as the profile's cover): last child of the footer's own stacking context
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    z-index: -1;
+    width: min(92%, 1100px);
+    aspect-ratio: 1997 / 585;
+    transform: translate(-50%, 18%);
+    background: url('../img/cameo/logo-white-red.png') center / contain no-repeat;
+    opacity: .09;
+    pointer-events: none;
+  }
+
+  .cameo-footer-copyright {
+    position: relative;
+  }
+
+  @media (max-width: 767.98px) {
+    background-image:
+      linear-gradient(180deg, rgba(8, 8, 10, .5), rgba(8, 8, 10, .7)),
+      url('../img/cameo/footer/footer-cover-900.jpg');
+    background-position: center, 30% 50%; // the diagonal band and the tower
+  }
+}
