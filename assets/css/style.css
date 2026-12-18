@@ -24044,9 +24044,12 @@ html.cameo-services .cs-gallery-grid img {
   }
 }
 
-html.cameo-services .cs-image.cs-image-cutout img {
+html.cameo-services .cs-overview .cs-image img {
   height: auto;
   aspect-ratio: 16/10;
+}
+
+html.cameo-services .cs-image.cs-image-cutout img {
   object-fit: contain;
   background: #f2f3f5;
 }
