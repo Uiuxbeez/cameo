@@ -208,9 +208,7 @@ html.cameo-home.cameo-skin2 .cameo-locations-copy {
 :where(html.cameo-home) .s2-section .s2-script::after{background:#e91d25}
 :where(html.cameo-home) .s2-section .s2-button,
 :where(html.cameo-home) .s2-section .s2-button:hover,
-:where(html.cameo-home) .s2-section .s2-filters button[aria-pressed=true],
-:where(html.cameo-home) .s2-section .s2-feature .s2-project-copy>a i,
-:where(html.cameo-home) .s2-section .s2-wide .s2-project-copy>a i{background:#e91d25}
+:where(html.cameo-home) .s2-section .s2-filters button[aria-pressed=true]{background:#e91d25}
 :where(html.cameo-home) .s2-section .s2-story::after{background:linear-gradient(rgba(0, 0, 0, 0.7019607843), rgba(0, 0, 0, 0.2666666667))}
 :where(html.cameo-home) .s2-section .s2-watch>span{color:#111}
 :where(html.cameo-home) .s2-section .s2-brand-image{background:rgba(0,0,0,.1333333333)}

@@ -23604,9 +23604,7 @@ html.cameo-home.cameo-skin2 .cameo-locations-copy .cameo-location-arrow {
 
 :where(html.cameo-home) .s2-section .s2-button,
 :where(html.cameo-home) .s2-section .s2-button:hover,
-:where(html.cameo-home) .s2-section .s2-filters button[aria-pressed=true],
-:where(html.cameo-home) .s2-section .s2-feature .s2-project-copy > a i,
-:where(html.cameo-home) .s2-section .s2-wide .s2-project-copy > a i {
+:where(html.cameo-home) .s2-section .s2-filters button[aria-pressed=true] {
   background: #e91d25;
 }
 

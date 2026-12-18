@@ -1,5 +1,6 @@
 // Home hero slides (client, 17 Dec 2026): four new banner photos, each with the dark fade behind the headline
-// already in the image. In slide order: Grand Hyper, Al Madina Hypermarket at night, Aramex, the Jotun pylon.
+// already in the image. In slide order (client, 18 Dec 2026: the pylon first, Al Madina last): the Jotun pylon,
+// Grand Hyper, Aramex, Al Madina Hypermarket at night.
 // Photos: assets/img/cameo/hero/. Slide timing: web/src/runtime.js (.cameo-hero-slider).
 // Usage: node scripts/home-hero-slides.mjs <home.json> <out.json>
 import { readFile, writeFile } from 'node:fs/promises';
@@ -8,10 +9,10 @@ import { cleanPage } from '../server/validation.js';
 
 const dir = '/assets/img/cameo/hero/';
 const slides = [
-  ['grand-hyper.jpg', 'Grand Hyper illuminated logo on a building facade'],
-  ['al-madina-hypermarket-night.jpg', 'Al Madina Hypermarket illuminated signage at night'],
-  ['aramex-building.jpg', 'Aramex lettering on an office building'],
   ['jotun-pylon-installation.jpg', 'Installing the illuminated Jotun pylon sign at dusk'],
+  ['grand-hyper.jpg', 'Grand Hyper illuminated logo on a building facade'],
+  ['aramex-building.jpg', 'Aramex lettering on an office building'],
+  ['al-madina-hypermarket-night.jpg', 'Al Madina Hypermarket illuminated signage at night'],
 ];
 
 const [input, output] = process.argv.slice(2);
